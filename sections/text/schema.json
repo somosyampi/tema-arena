@@ -1,0 +1,110 @@
+{
+  "name": "Texto",
+  "icon": "text-box",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Use este espaço para contar a história da sua marca, explicar como funcionam as trocas ou dar um recado aos seus clientes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        },
+        {
+          "value": "right",
+          "label": "Direita"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "id": "narrow",
+      "type": "boolean",
+      "label": "Largura reduzida",
+      "default": true
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sections": [
+    {
+      "id": "perks",
+      "type": "perks"
+    },
+    {
+      "id": "footer",
+      "type": "footer"
+    }
+  ]
+}

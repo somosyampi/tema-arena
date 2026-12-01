@@ -1,0 +1,163 @@
+{
+  "name": "Lista de categorias",
+  "icon": "grid-2-plus",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Explore"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "default": "Compre por categoria"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Categorias",
+      "max": 12,
+      "fields": [
+        {
+          "id": "category",
+          "type": "category",
+          "label": "Categoria"
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Imagem",
+          "help": "Vazio, vale a capa da categoria."
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "Blocos"
+        },
+        {
+          "value": "circles",
+          "label": "Círculos"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "rail",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Por linha no computador",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "shape",
+      "type": "select",
+      "label": "Formato das fotos",
+      "display": "buttons",
+      "visible_if": {
+        "style": "tiles"
+      },
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "Retrato"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Quadrado"
+        },
+        {
+          "value": "16 / 10",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

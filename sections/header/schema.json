@@ -1,0 +1,68 @@
+{
+  "name": "Cabeçalho",
+  "icon": "header",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "promotions",
+      "type": "boolean",
+      "label": "Promoções no menu",
+      "group": "Menu",
+      "default": true
+    },
+    {
+      "id": "highlight_label",
+      "type": "text",
+      "label": "Link em destaque",
+      "group": "Menu",
+      "help": "Aparece no fim do menu, na cor de destaque, como \"Outlet\" ou \"Lançamentos\".",
+      "placeholder": "Outlet"
+    },
+    {
+      "id": "highlight_link",
+      "type": "url",
+      "label": "Endereço do link em destaque",
+      "group": "Menu"
+    },
+    {
+      "id": "search_placeholder",
+      "type": "text",
+      "label": "Texto do campo",
+      "group": "Busca",
+      "default": "O que você procura?"
+    },
+    {
+      "id": "search_complete",
+      "type": "boolean",
+      "label": "Sugestões enquanto digita",
+      "group": "Busca",
+      "default": true
+    },
+    {
+      "id": "search_popular",
+      "type": "boolean",
+      "label": "Mais buscados ao clicar no campo",
+      "group": "Busca",
+      "default": true
+    },
+    {
+      "id": "tracking",
+      "type": "url",
+      "label": "Link de rastreio do pedido",
+      "group": "Atalhos",
+      "help": "Vazio, o atalho não aparece."
+    },
+    {
+      "id": "whatsapp",
+      "type": "boolean",
+      "label": "WhatsApp da loja",
+      "group": "Atalhos",
+      "help": "O número vem dos dados da loja.",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Compre junto",
+  "icon": "shirts-plus",
+  "pages": [
+    "product"
+  ],
+  "limit": 1,
+  "settings": [
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

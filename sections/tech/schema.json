@@ -1,0 +1,226 @@
+{
+  "name": "Tecnologia e performance",
+  "icon": "medal",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Tecnologia"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Engenharia\nde performance"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Cada detalhe testado na pista: materiais leves, amortecimento responsivo e tração para qualquer terreno."
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "max": 1
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Especificações",
+      "max": 8,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "energia",
+              "label": "Energia",
+              "image": "/icons/energia.svg"
+            },
+            {
+              "value": "ventilacao",
+              "label": "Ventilação",
+              "image": "/icons/ventilacao.svg"
+            },
+            {
+              "value": "leveza",
+              "label": "Leveza",
+              "image": "/icons/leveza.svg"
+            },
+            {
+              "value": "protecao",
+              "label": "Proteção",
+              "image": "/icons/protecao.svg"
+            },
+            {
+              "value": "impermeavel",
+              "label": "Impermeável",
+              "image": "/icons/impermeavel.svg"
+            },
+            {
+              "value": "amortecimento",
+              "label": "Amortecimento",
+              "image": "/icons/amortecimento.svg"
+            },
+            {
+              "value": "aderencia",
+              "label": "Aderência",
+              "image": "/icons/aderencia.svg"
+            },
+            {
+              "value": "termico",
+              "label": "Térmico",
+              "image": "/icons/termico.svg"
+            },
+            {
+              "value": "sustentavel",
+              "label": "Sustentável",
+              "image": "/icons/sustentavel.svg"
+            },
+            {
+              "value": "cronometro",
+              "label": "Cronômetro",
+              "image": "/icons/cronometro.svg"
+            },
+            {
+              "value": "cardio",
+              "label": "Cardio",
+              "image": "/icons/cardio.svg"
+            },
+            {
+              "value": "uv",
+              "label": "Proteção UV",
+              "image": "/icons/uv.svg"
+            }
+          ],
+          "default": "energia"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Nome",
+          "default": "Tecnologia"
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "Valor",
+          "help": "Um número curto, como 212 g ou +38%."
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Descrição"
+        }
+      ],
+      "default": [
+        {
+          "icon": "energia",
+          "title": "Retorno de energia",
+          "value": "+38%",
+          "text": "Espuma reativa que devolve força a cada passada."
+        },
+        {
+          "icon": "leveza",
+          "title": "Peso",
+          "value": "212 g",
+          "text": "Cabedal em malha técnica e entressola mais leve."
+        },
+        {
+          "icon": "ventilacao",
+          "title": "Respirabilidade",
+          "value": "360°",
+          "text": "Microperfurações que deixam o ar circular nos treinos longos."
+        },
+        {
+          "icon": "aderencia",
+          "title": "Tração",
+          "value": "4 mm",
+          "text": "Cravos de borracha para asfalto molhado e trilha."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "media",
+          "label": "Foto ao centro"
+        },
+        {
+          "value": "grid",
+          "label": "Só as especificações"
+        }
+      ],
+      "default": "media"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

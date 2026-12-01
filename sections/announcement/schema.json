@@ -1,0 +1,69 @@
+{
+  "name": "Barra de aviso",
+  "icon": "megaphone",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "settings": [
+    {
+      "id": "messages",
+      "type": "textarea",
+      "label": "Mensagens",
+      "help": "Uma mensagem por linha. Vazio, mostra as condições de pagamento da loja.",
+      "default": "Frete grátis nas compras acima de R$ 299\nTroca grátis em até 30 dias\n5% de desconto no Pix"
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "motion",
+      "type": "select",
+      "label": "Movimento",
+      "display": "buttons",
+      "help": "Quem pede menos movimento no sistema vê a barra parada.",
+      "options": [
+        {
+          "value": "ticker",
+          "label": "Correndo"
+        },
+        {
+          "value": "static",
+          "label": "Parada"
+        }
+      ],
+      "default": "ticker"
+    },
+    {
+      "id": "speed",
+      "type": "number",
+      "label": "Duração de uma volta (s)",
+      "visible_if": {
+        "motion": "ticker"
+      },
+      "min": 15,
+      "max": 90,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "id": "only_home",
+      "type": "boolean",
+      "label": "Só na página inicial",
+      "default": false
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "help": "Vazio, segue a cor da barra de aviso do tema."
+    },
+    {
+      "id": "color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
+  ]
+}

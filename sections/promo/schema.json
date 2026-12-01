@@ -1,0 +1,131 @@
+{
+  "name": "Faixa promocional",
+  "icon": "text-cta",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Só esta semana"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "default": "Até 40% off\nem corrida"
+    },
+    {
+      "id": "outline",
+      "type": "boolean",
+      "label": "Última linha vazada",
+      "default": true
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Modelos selecionados de tênis, roupas e acessórios com preço de pódio."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Aproveitar"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "default": "/"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "help": "Opcional, ao lado do texto.",
+      "max": 1
+    },
+    {
+      "id": "pattern",
+      "type": "select",
+      "label": "Fundo",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "stripes",
+          "label": "Listras diagonais"
+        },
+        {
+          "value": "solid",
+          "label": "Liso"
+        }
+      ],
+      "default": "stripes"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "accent"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

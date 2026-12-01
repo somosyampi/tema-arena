@@ -1,0 +1,137 @@
+import { Accordion } from '@yampi/store-components/accordion'
+import { Crumbs } from '@yampi/store-components/crumbs'
+import { JsonLd } from '@yampi/store-components/json-ld'
+import { KitOffer } from '@yampi/store-components/kit'
+import { plain } from '@yampi/store-components/lib/format'
+import { productSchema } from '@yampi/store-components/lib/schema'
+import { ProductView } from '@yampi/store-components/product-view'
+import { Prose } from '@yampi/store-components/prose'
+import type { ReactNode } from 'react'
+import { Icon, type Props, type Settings } from '../../src/shared'
+import Image from '../../src/shims/image'
+import { SizeGuide } from '../../src/size-guide'
+import { VideoFrame } from '../../src/video'
+
+const PHOTO_SIZES = '(min-width: 900px) 46vw, 92vw'
+const THUMB = { width: 72, height: 72 }
+
+function Panels({ panels, tabs, open }: { panels: { id: string; title: string; body: ReactNode }[]; tabs: boolean; open: boolean }) {
+  if (!tabs || panels.length < 2)
+    return panels.map((panel, index) => (
+      <Accordion key={panel.id} title={panel.title} open={open && index === 0}>
+        {panel.body}
+      </Accordion>
+    ))
+
+  // Abas de rádio: trocam o painel só com CSS, e as setas do teclado passam de uma para a outra.
+  return (
+    <div className="pdp-tabs">
+      {panels.map((panel, index) => [
+        <input key={`campo-${panel.id}`} type="radio" name="pdp-info" id={`aba-${panel.id}`} defaultChecked={index === 0} />,
+        <label key={`nome-${panel.id}`} htmlFor={`aba-${panel.id}`}>
+          {panel.title}
+        </label>,
+      ])}
+      {panels.map((panel) => (
+        <section key={panel.id} className="pdp-panel" aria-label={panel.title}>
+          {panel.body}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+export default function ProductMain({ settings, store, model }: Props) {
+  if (model.page !== 'product') return null
+  const { product, siteUrl } = model
+  const gallery = model.settings.product_gallery ?? 'side'
+  const highlights = (settings.highlights as Settings[]).filter((item) => item.text)
+  const panels = [
+    product.description && { id: 'descricao', title: 'Descrição', body: <Prose html={product.description} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes técnicos', body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      id: 'entrega',
+      title: 'Entrega e trocas',
+      body: (
+        <div className="prose">
+          <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+          <ul>
+            {store.pages.map((page) => (
+              <li key={page.slug}>
+                <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
+  ].filter((panel): panel is { id: string; title: string; body: ReactNode } => !!panel)
+
+  return (
+    <div className="pdp" data-gallery={gallery}>
+      <JsonLd
+        data={productSchema({
+          id: product.id,
+          name: product.name,
+          url: `${siteUrl}/${product.slug}/p`,
+          images: product.images,
+          description: plain(product.description ?? '').slice(0, 5000) || undefined,
+          brand: product.brand,
+          category: product.trail.map((category) => category.name).join(' > ') || undefined,
+          variations: product.variations,
+          skus: product.skus,
+          prices: product.prices,
+          ratings: product.rated?.ratings,
+          reviews: product.rated?.reviews,
+        })}
+      />
+      {settings.show_breadcrumbs && <Crumbs trail={product.trail} current={product.name} siteUrl={siteUrl} />}
+
+      <ProductView
+        name={product.name}
+        brand={settings.show_brand ? product.brand : undefined}
+        images={product.images}
+        prices={settings.show_installments ? product.prices : { ...product.prices, installments: undefined }}
+        variations={product.variations}
+        skus={product.skus}
+        tiers={product.tiers}
+        flags={product.flags}
+        ratings={settings.show_ratings ? product.rated?.ratings : undefined}
+        warranty={settings.show_warranty ? product.warranty : undefined}
+        installments={settings.show_installments ? product.installments : undefined}
+        cashbacks={store.cashbacks}
+        lowStock={settings.low_stock}
+        groups={product.groups}
+        sizes={PHOTO_SIZES}
+        thumb={THUMB}
+        labels={{ add: settings.add_label || 'Adicionar à sacola' }}
+      >
+        <SizeGuide settings={settings} variations={product.variations} />
+        {highlights.length > 0 && (
+          <ul className="pdp-perks">
+            {highlights.map((item, index) => (
+              <li key={index}>
+                <Icon name={item.icon} className="perk-icon" />
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        )}
+        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola' }} />)}
+        {settings.show_video && product.video && <VideoFrame url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
+        <Panels panels={panels} tabs={model.settings.product_info === 'tabs'} open={settings.description_open !== false} />
+      </ProductView>
+
+      {/* ponytail: a grade mostra as fotos do produto; a do SKU escolhido troca só a foto grande, que é da ProductView. */}
+      {gallery === 'grid' && product.images.length > 1 && (
+        <ul className="pdp-grid">
+          {product.images.slice(1).map((image) => (
+            <li key={image.url}>
+              <Image src={image.url} alt="" fill sizes="(min-width: 900px) 24vw, 46vw" />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

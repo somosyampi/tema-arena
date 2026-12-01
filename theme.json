@@ -1,0 +1,40 @@
+{
+  "name": "Arena",
+  "version": "1.0.0",
+  "model": 2,
+  "hosts": {
+    "frame": [
+      "https://www.youtube-nocookie.com"
+    ],
+    "img": [
+      "https://i.ytimg.com"
+    ]
+  },
+  "catalog": {
+    "description": "Um tema enérgico para lojas de esporte, fitness e outdoor: fundo preto com acento lima, títulos condensados em itálico e cortes diagonais. Traz compra por esporte, tecnologia, atletas, desafio com vídeo, guia de tamanhos e três estilos prontos.",
+    "highlights": [
+      "Feito para lojas de esporte, fitness, corrida e outdoor",
+      "Três estilos prontos: Lima, Laranja e Gelo, o claro",
+      "Compre por esporte, tecnologia e performance, atletas e desafio com vídeo",
+      "Guia de tamanhos com tabelas de medidas na página do produto",
+      "Dois ou três estilos de cabeçalho, sacola, rodapé, card, galeria e filtros",
+      "Carrosséis, faixas promocionais e letreiro em movimento",
+      "Filtros, ordenação e páginas numeradas nas categorias e na busca",
+      "Rápido no celular: um CSS só e JavaScript só onde precisa"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-arena.yampi-store.com",
+    "images": [
+      { "src": "catalogo/inicio-computador.webp", "alt": "Página inicial no computador, com o banner em diagonal e a faixa de acento lima" },
+      { "src": "catalogo/inicio-celular.webp", "alt": "Página inicial no celular" },
+      { "src": "catalogo/produto-computador.webp", "alt": "Página de produto no computador, com a numeração e o guia de tamanhos" },
+      { "src": "catalogo/produto-celular.webp", "alt": "Página de produto no celular" },
+      { "src": "catalogo/categoria-computador.webp", "alt": "Categoria Bolsas no computador, com as subcategorias e a ordenação" },
+      { "src": "catalogo/categoria-celular.webp", "alt": "Categoria Bolsas no celular" },
+      { "src": "catalogo/estilo-laranja.webp", "alt": "Estilo Laranja: cabeçalho em duas linhas, transparente sobre o banner" },
+      { "src": "catalogo/estilo-gelo.webp", "alt": "Estilo Gelo, o claro: cabeçalho mínimo, com o menu na gaveta, e botões arredondados" }
+    ]
+  }
+}
