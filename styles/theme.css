@@ -1888,6 +1888,7 @@ body:not(:has(main[data-page='home'])) .notice[data-only-home] {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
   column-gap: 16px;
+  align-content: start;
   align-items: start;
 }
 
