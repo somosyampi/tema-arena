@@ -192,41 +192,44 @@
     "help": "Vazio, segue a cor do texto."
   },
   {
-    "id": "header_layout",
+    "id": "header_style",
     "type": "select",
-    "label": "Logo",
+    "label": "Estilo",
     "group": "Cabeçalho",
-    "display": "buttons",
-    "options": [
-      {
-        "value": "left",
-        "label": "À esquerda"
-      },
-      {
-        "value": "center",
-        "label": "No centro"
-      }
-    ],
-    "default": "left"
-  },
-  {
-    "id": "header_menu",
-    "type": "select",
-    "label": "Menu no computador",
-    "group": "Cabeçalho",
-    "display": "buttons",
     "options": [
       {
         "value": "inline",
-        "label": "Na barra"
+        "label": "Logo e menu na mesma linha"
       },
       {
-        "value": "drawer",
-        "label": "Lateral"
+        "value": "stacked",
+        "label": "Logo no centro e menu embaixo"
+      },
+      {
+        "value": "minimal",
+        "label": "Mínimo, com o menu na gaveta"
       }
     ],
     "default": "inline",
-    "help": "No celular, o menu abre sempre num painel lateral."
+    "help": "No celular, o menu abre sempre por um botão."
+  },
+  {
+    "id": "menu_mobile",
+    "type": "select",
+    "label": "Menu que abre pelo botão",
+    "group": "Cabeçalho",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "full",
+        "label": "Tela cheia"
+      }
+    ],
+    "default": "drawer"
   },
   {
     "id": "header_sticky",
@@ -234,6 +237,14 @@
     "label": "Fixo no topo ao rolar",
     "group": "Cabeçalho",
     "default": true
+  },
+  {
+    "id": "header_transparent",
+    "type": "boolean",
+    "label": "Transparente sobre o banner principal",
+    "group": "Cabeçalho",
+    "default": false,
+    "help": "Na página inicial que começa pelo banner principal. Ao rolar, o cabeçalho fixo ganha o fundo."
   },
   {
     "id": "logo_width",

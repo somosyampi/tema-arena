@@ -46,10 +46,19 @@ export default function Header({ settings, store, model }: Props) {
   )
 
   return (
-    <header className="hdr" data-layout={global.header_layout ?? 'left'} data-menu={global.header_menu ?? 'inline'} data-sticky={global.header_sticky === false ? undefined : ''}>
+    <header
+      className="hdr"
+      data-style={global.header_style ?? 'inline'}
+      data-mobile-menu={global.menu_mobile ?? 'drawer'}
+      data-sticky={global.header_sticky === false ? undefined : ''}
+      data-transparent={global.header_transparent ? '' : undefined}
+    >
       <div className="hdr-bar">
-        <button className="icon-button hdr-open" popoverTarget="menu" aria-label="Abrir menu">
+        <button className="hdr-open" popoverTarget="menu" aria-label="Abrir menu">
           <MenuIcon />
+          <span className="hdr-open-label" aria-hidden="true">
+            Menu
+          </span>
         </button>
 
         <a href="/" className="logo">
@@ -107,16 +116,17 @@ export default function Header({ settings, store, model }: Props) {
           {(tracking || whatsapp) && <div className="menu-shortcuts">{shortcuts}</div>}
         </nav>
 
+        <div id="busca" popover="auto" className="hdr-search">
+          <SearchBox
+            endpoint={model.searchUrl}
+            storeId={store.id}
+            complete={settings.search_complete !== false}
+            popular={settings.search_popular !== false}
+            labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
+          />
+        </div>
+
         <div className="hdr-tools">
-          <div id="busca" popover="auto" className="hdr-search">
-            <SearchBox
-              endpoint={model.searchUrl}
-              storeId={store.id}
-              complete={settings.search_complete !== false}
-              popular={settings.search_popular !== false}
-              labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
-            />
-          </div>
           <button className="icon-button hdr-search-open" popoverTarget="busca" aria-label="Buscar">
             <SearchIcon />
           </button>

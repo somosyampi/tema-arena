@@ -34,6 +34,10 @@
     "radius": 2,
     "diagonals": 1,
     "card_style": "block",
-    "card_ratio": "4 / 5"
+    "card_ratio": "4 / 5",
+    "header_style": "stacked",
+    "menu_mobile": "full",
+    "header_sticky": true,
+    "header_transparent": true
   }
 }
