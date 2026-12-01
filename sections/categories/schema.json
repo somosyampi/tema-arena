@@ -41,6 +41,23 @@
       ]
     },
     {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "Blocos"
+        },
+        {
+          "value": "circles",
+          "label": "Círculos"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
       "id": "layout",
       "type": "select",
       "label": "Formato",
@@ -71,6 +88,9 @@
       "type": "select",
       "label": "Formato das fotos",
       "display": "buttons",
+      "visible_if": {
+        "style": "tiles"
+      },
       "options": [
         {
           "value": "3 / 4",

@@ -31,7 +31,7 @@ export default function Categories({ settings, store, preview }: Props) {
           <Head eyebrow={settings.eyebrow} title={settings.title} />
           {rail && <RailControls />}
         </div>
-        <ul className={rail ? 'tiles rail-track' : 'tiles'} data-track={rail || undefined}>
+        <ul className={rail ? 'tiles rail-track' : 'tiles'} data-track={rail || undefined} data-style={settings.style ?? 'tiles'}>
           {categories.map((category, index) => (
             <li key={category.id} className="tile">
               <a href={category.href}>

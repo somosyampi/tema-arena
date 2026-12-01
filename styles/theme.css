@@ -2598,6 +2598,58 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   opacity: 0.85;
 }
 
+.tiles[data-style='circles'] .tile a {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: none;
+  color: inherit;
+}
+
+.tiles[data-style='circles'] .tile a::before,
+.tiles[data-style='circles'] .tile a::after,
+.tiles[data-style='circles'] .tile a:has(img) .tile-index,
+.tiles[data-style='circles'] .tile-name .arrow {
+  display: none;
+}
+
+.tiles[data-style='circles'] .tile-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(118deg, color-mix(in srgb, var(--fg) 5%, transparent) 0 2px, transparent 2px 24px),
+    var(--card-bg);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.tiles[data-style='circles'] .tile a:hover .tile-media {
+  box-shadow: 0 0 0 4px var(--c-accent);
+}
+
+.tiles[data-style='circles'] .tile a:not(:has(img)) .tile-index {
+  top: 0;
+  bottom: auto;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  translate: -50% 0;
+}
+
+.tiles[data-style='circles'] .tile-name {
+  position: static;
+  justify-content: center;
+  font-size: clamp(20px, 2vw, 28px);
+  text-align: center;
+}
+
 .tile-name {
   position: absolute;
   right: 18px;
