@@ -877,6 +877,32 @@
     "default": "accordion"
   },
   {
+    "id": "listing_filters",
+    "type": "select",
+    "label": "Filtros",
+    "group": "Categorias e busca",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Num painel"
+      },
+      {
+        "value": "sidebar",
+        "label": "Na lateral"
+      },
+      {
+        "value": "top",
+        "label": "Numa barra no topo"
+      },
+      {
+        "value": "hidden",
+        "label": "Esconder"
+      }
+    ],
+    "default": "drawer",
+    "help": "No celular, os filtros abrem sempre num painel."
+  },
+  {
     "id": "cart_layout",
     "type": "select",
     "label": "Formato",

@@ -3520,6 +3520,92 @@ a[aria-current] .swatch {
   .listing[data-filters='sidebar'] .listing-body:has(> .filters) .cards {
     grid-template-columns: repeat(max(2, calc(var(--columns, 4) - 1)), minmax(0, 1fr));
   }
+
+  .listing[data-filters='top'] .listing-bar:has(+ .listing-body > .filters) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .listing[data-filters='top'] .filters {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: -62px 0 4px;
+    padding: 0 280px 18px 0;
+    overflow: visible;
+    border-bottom: 1px solid var(--bd);
+    background: none;
+    transition: none;
+  }
+
+  .listing[data-filters='top'] .filter summary::after {
+    width: 8px;
+    height: 8px;
+    margin: -4px 2px 0 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: '';
+    rotate: 45deg;
+  }
+
+  .listing[data-filters='top'] :is(.filters-head, .filters-done, .filters-open) {
+    display: none;
+  }
+
+  .listing[data-filters='top'] .filters-selected {
+    order: 1;
+    flex-basis: 100%;
+    margin: 4px 0 0;
+  }
+
+  .listing[data-filters='top'] .filter {
+    position: relative;
+    margin-bottom: -6px;
+    padding-bottom: 6px;
+    border: 0;
+  }
+
+  /* O pacote abre todos os filtros; aqui a lista aparece ao passar o mouse ou focar, e o clique no nome não a esconde. */
+  .listing[data-filters='top'] .filter::details-content {
+    content-visibility: visible;
+  }
+
+  .listing[data-filters='top'] .filter summary {
+    gap: 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    font-size: 15px;
+  }
+
+  .listing[data-filters='top'] .filter:is(:hover, :focus-within) summary {
+    border-color: var(--fg);
+  }
+
+  .listing[data-filters='top'] .filter > ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 12;
+    width: max-content;
+    min-width: 240px;
+    max-height: 340px;
+    padding: 10px 16px;
+    overflow: auto;
+    border: 1px solid var(--bd);
+    border-radius: var(--r);
+    background: var(--c-surface);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.3);
+  }
+
+  .listing[data-filters='top'] .filter:not(:hover, :focus-within) > ul {
+    display: none;
+  }
 }
 
 .pdp {

@@ -42,6 +42,7 @@
     "cart_layout": "dropdown",
     "footer_style": "centered",
     "product_gallery": "below",
-    "product_info": "accordion"
+    "product_info": "accordion",
+    "listing_filters": "sidebar"
   }
 }

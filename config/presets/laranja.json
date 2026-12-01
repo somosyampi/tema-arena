@@ -42,6 +42,7 @@
     "cart_layout": "modal",
     "footer_style": "brand",
     "product_gallery": "grid",
-    "product_info": "tabs"
+    "product_info": "tabs",
+    "listing_filters": "top"
   }
 }

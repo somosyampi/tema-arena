@@ -34,7 +34,8 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const found = listing.context === 'category' ? findCategory(store.categories, listing.slug) : null
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories !== false ? (parent?.children?.data ?? []) : []
-  const shownFacets = settings.filters === 'hidden' ? [] : facets
+  const filters = global.listing_filters ?? 'drawer'
+  const shownFacets = filters === 'hidden' ? [] : facets
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sorts = ORDER.filter((sort) => settings[`sort_${sort}`] !== false)
   const current = state.sort_by ? SORTS[state.sort_by] : 'Destaques'
@@ -43,7 +44,7 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   return (
     <div
       className="listing"
-      data-filters={settings.filters ?? 'drawer'}
+      data-filters={filters}
       data-align={settings.title_align ?? 'left'}
       style={{ '--columns': settings.columns ?? 4, '--columns-mobile': settings.columns_mobile ?? 2 } as CSSProperties}
     >
