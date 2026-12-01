@@ -32,7 +32,7 @@ export default function Carousel({ settings, store, preview }: Props) {
                   )}
                 </p>
               )}
-              {!settings.captions && banner.link && <a className="slide-link" href={route(banner.link, store.base_url)} aria-label={banner.name || 'Ver mais'} />}
+              {banner.link && !(settings.captions && banner.name) && <a className="slide-link" href={route(banner.link, store.base_url)} aria-label={banner.name || 'Ver mais'} />}
             </li>
           ))}
         </ul>
