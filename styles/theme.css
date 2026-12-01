@@ -1498,8 +1498,8 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
 }
 
 .marquee-band[data-tilt] {
-  margin-inline: -2vw;
-  rotate: -2deg;
+  margin-inline: calc(var(--cut, 1) * -2vw);
+  rotate: calc(var(--cut, 1) * -2deg);
 }
 
 .marquee-track {
