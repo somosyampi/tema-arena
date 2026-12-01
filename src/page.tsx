@@ -3,16 +3,16 @@ import { CookieNotice } from '@yampi/store-components/cookie-notice'
 import type { Model, SectionModel } from '@yampi/storefront-core/model'
 import { sections as registry } from '@yampi/storefront-core/sections'
 import type { GroupKind } from '@yampi/storefront-core/theme'
-import type { Settings } from './shared'
+import { route, type Settings } from './shared'
 
 const CART_LABELS = { title: 'Sacola', close: 'Fechar sacola', empty: 'Sua sacola está vazia.', failed: 'Não foi possível atualizar a sacola. Tente novamente.' }
 
-const cartOptions = (settings: Settings) => ({
+const cartOptions = (settings: Settings, storeUrl: string) => ({
   variant: settings.cart_layout as string,
   savings: { items: settings.cart_item_savings === true, total: settings.cart_savings === true },
   empty: {
     text: settings.cart_empty_text,
-    action: settings.cart_empty_button ? { label: settings.cart_empty_button as string, href: (settings.cart_empty_link as string | null) || '/' } : undefined,
+    action: settings.cart_empty_button ? { label: settings.cart_empty_button as string, href: route(settings.cart_empty_link, storeUrl) } : undefined,
   },
 })
 
@@ -30,7 +30,7 @@ function Sections({ model, sections = model.sections, group }: { model: Model; s
 
 export function PageSections({ model }: { model: Model }) {
   return (
-    <CartProvider checkout={model.store.checkout} labels={CART_LABELS} {...cartOptions(model.settings)}>
+    <CartProvider checkout={model.store.checkout} labels={CART_LABELS} {...cartOptions(model.settings, model.store.base_url)}>
       <Sections model={model} />
     </CartProvider>
   )
@@ -71,7 +71,7 @@ export function Page({ model }: { model: Model }) {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <CartProvider checkout={store.checkout} labels={CART_LABELS} {...cartOptions(model.settings)}>
+      <CartProvider checkout={store.checkout} labels={CART_LABELS} {...cartOptions(model.settings, store.base_url)}>
         <Sections model={model} sections={model.groups?.header ?? []} group="header" />
         <main id="conteudo" data-page={model.page}>
           <Content model={model} />
