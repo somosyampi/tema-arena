@@ -1,12 +1,24 @@
-# Eleganzio
+# Arena
 
-Tema de moda da vitrine nova da Yampi: as seções, os modelos de página e os componentes que desenham as
-páginas da loja.
+Tema de esporte da vitrine nova da Yampi, para lojas de corrida, treino, outdoor e moda esportiva: fundo preto
+com acento lima, títulos condensados em itálico e cortes diagonais.
+
+## O que o tema traz
+
+- Três presets com estilos diferentes: **Lima** (preto e lima), **Laranja** (grafite e laranja, títulos em Saira)
+  e **Gelo** (claro, azul cobalto, botões em pílula e sem diagonais).
+- Configurações de cores, tipografia, botões, layout, card de produto, cabeçalho e sacola no editor visual, e
+  cores, alinhamento e espaçamento em cada seção.
+- Seções da página inicial: banner principal, carrossel de imagens, banners e faixa promocionais, vitrine de
+  produtos, produtos em destaque, lista de categorias, imagem com texto, texto, chamada com botão, depoimentos,
+  perguntas frequentes, benefícios, vídeo e letreiro.
+- Seções de esporte: compre por esporte, tecnologia e performance, atletas e desafio com vídeo. Na página de
+  produto, o guia de tamanhos abre as tabelas de medidas num `<dialog>`.
 
 ## Usar numa loja
 
-Instale o Eleganzio pela página Temas do painel da Yampi. O código do tema instalado se edita no editor de
-código do painel ou pela [Yampi CLI](https://github.com/somosyampi/yampi-cli):
+Instale o Arena pela página Temas do painel da Yampi. O código do tema instalado se edita no editor de código do
+painel ou pela [Yampi CLI](https://github.com/somosyampi/yampi-cli):
 
 ```console
 $ yampi theme pull --store minhaloja --installation <id>
@@ -15,7 +27,7 @@ $ yampi theme push -m "Troca o título do banner"
 
 ## Estrutura
 
-- `theme.json`: nome, versão e os hosts externos que as seções usam.
+- `theme.json`: nome, versão, os hosts externos que as seções usam e o que o catálogo de temas mostra.
 - `config/`: as configurações globais e os presets.
 - `sections/<nome>/`: o `schema.json`, que o editor mostra, e o `index.tsx`, com o HTML da seção.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
@@ -25,6 +37,12 @@ O build é o do núcleo, [`@yampi/storefront-core`](https://github.com/somosyamp
 `npm install` e `npm run build`. Os componentes de compra vêm do
 [store-components](https://github.com/somosyampi/store-components). O [AGENTS.md](AGENTS.md) diz como
 trabalhar no tema.
+
+## Fontes
+
+[Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed), [Barlow](https://fonts.google.com/specimen/Barlow)
+e [Saira](https://fonts.google.com/specimen/Saira), do Google Fonts, sob a SIL Open Font License 1.1. O tema serve os
+arquivos de `public/fonts/`, em woff2 e só com os conjuntos latin e latin-ext; a Saira é variável.
 
 ## Versões e licença
 
