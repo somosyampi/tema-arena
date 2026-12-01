@@ -1,0 +1,145 @@
+{
+  "name": "Letreiro",
+  "icon": "text-box",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Palavras",
+      "help": "Uma palavra ou frase curta por linha.",
+      "default": "Treine\nSupere\nRepita"
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo das letras",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "mixed",
+          "label": "Alternado"
+        },
+        {
+          "value": "solid",
+          "label": "Cheio"
+        },
+        {
+          "value": "outline",
+          "label": "Vazado"
+        }
+      ],
+      "default": "mixed"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "id": "speed",
+      "type": "number",
+      "label": "Duração de uma volta (s)",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "id": "direction",
+      "type": "select",
+      "label": "Direção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Para a esquerda"
+        },
+        {
+          "value": "right",
+          "label": "Para a direita"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "tilt",
+      "type": "boolean",
+      "label": "Faixa inclinada",
+      "default": true
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small"
+    }
+  ]
+}

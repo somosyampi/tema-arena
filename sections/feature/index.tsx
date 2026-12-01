@@ -1,35 +1,31 @@
-import { Price } from '@yampi/store-components/price'
+import type { Banner } from '@yampi/store-components/lib/home'
 import type { CardProduct } from '@yampi/store-components/lib/types'
-import { exampleBanner, Photo, type Props } from '../../src/shared'
-import Image from '../../src/shims/image'
-import Link from '../../src/shims/link'
+import { Cards } from '../../src/card'
+import { Art, Cta, Frame, Head, Hint, exampleBanner, type Props } from '../../src/shared'
 
-export default function Feature({ settings, preview }: Props) {
-  const banner = settings.banners[0] ?? (preview ? exampleBanner(-1) : null)
+export default function Feature({ settings, store, model, preview }: Props) {
+  const banner: Banner | null = settings.banners[0] ?? (preview ? exampleBanner(-1) : null)
+  const products = settings.products as CardProduct[]
+  if (!banner && !products.length) return null
 
   return (
-    <section className={settings.flip ? 'feature feature-flip' : 'feature'}>
-      {banner && (
-        <div className="feature-media">
-          <Photo banner={banner} sizes="(min-width: 900px) 42vw, 100vw" />
+    <Frame className="feature" settings={settings}>
+      <div className="wrap feature-grid" data-flip={settings.flip || undefined} data-media={banner ? '' : undefined}>
+        {banner && (
+          <div className="feature-media">
+            <Art banner={banner} storeUrl={store.base_url} sizes="(min-width: 900px) 45vw, 100vw" />
+          </div>
+        )}
+        <div className="feature-body">
+          <Head eyebrow={settings.eyebrow} title={settings.title} text={settings.text} />
+          {products.length > 0 ? (
+            <Cards products={products} settings={model.settings} sizes="(min-width: 900px) 20vw, 46vw" />
+          ) : (
+            preview && <Hint>Escolha os produtos que acompanham a imagem.</Hint>
+          )}
+          <Cta label={settings.cta_label} link={settings.cta_link} storeUrl={store.base_url} />
         </div>
-      )}
-      <div className="feature-text">
-        <p className="eyebrow">Em destaque</p>
-        <h2>{settings.title ?? ''}</h2>
-        <p>{settings.text ?? ''}</p>
-        <ul className="picks">
-          {(settings.products as CardProduct[]).map(({ name, slug, images, prices }) => (
-            <li key={slug}>
-              <Link href={`/produto/${slug}`}>
-                <span className="pick-media">{images.data[0]?.url && <Image src={images.data[0].url} alt="" fill sizes="72px" />}</span>
-                <span className="pick-name">{name}</span>
-              </Link>
-              <Price prices={prices.data} />
-            </li>
-          ))}
-        </ul>
       </div>
-    </section>
+    </Frame>
   )
 }

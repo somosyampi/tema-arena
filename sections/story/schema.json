@@ -1,5 +1,5 @@
 {
-  "name": "Texto com banners",
+  "name": "Imagem com texto",
   "icon": "text-banners",
   "pages": [
     "home",
@@ -10,11 +10,17 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Nossa história"
+    },
+    {
       "id": "title",
       "type": "textarea",
       "label": "Título",
       "help": "Cada linha do texto é uma linha do título.",
-      "default": "Conte a história\nda sua marca"
+      "default": "Nascemos\nna pista"
     },
     {
       "id": "text",
@@ -25,7 +31,7 @@
           "type": "paragraph",
           "children": [
             {
-              "text": "Escreva seu texto aqui, falando um pouco sobre sua marca, produto, empresa ou promoção. Solte sua imaginação!"
+              "text": "Conte aqui a história da sua marca: quem está por trás, o que move a equipe e por que cada produto passa por testes de verdade antes de chegar à loja."
             }
           ]
         }
@@ -34,13 +40,19 @@
     {
       "id": "banners",
       "type": "banners",
-      "label": "Banners",
-      "max": 2
+      "label": "Imagem",
+      "max": 1
     },
     {
       "id": "flip",
       "type": "boolean",
-      "label": "Texto à esquerda",
+      "label": "Imagem à direita",
+      "default": false
+    },
+    {
+      "id": "cut",
+      "type": "boolean",
+      "label": "Corte diagonal na imagem",
       "default": true
     },
     {
@@ -54,6 +66,58 @@
       "type": "url",
       "label": "Link do botão",
       "default": "/"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
     }
   ]
 }

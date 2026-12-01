@@ -1,10 +1,11 @@
 import { https } from '@yampi/store-components/lib/home'
 import type { CategoryValue, Store } from '@yampi/storefront-core/model'
-import { EXAMPLE_IMAGE, type Props } from '../../src/shared'
+import type { CSSProperties } from 'react'
+import { RailControls } from '../../src/rail'
+import { Arrow, Frame, Head, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
-import Link from '../../src/shims/link'
 
-const EXAMPLES = [1, 2, 3, 4].map((id) => ({ id: -id, name: 'Categoria', href: '/', cover: EXAMPLE_IMAGE }))
+const EXAMPLES = ['Corrida', 'Treino', 'Acessórios', 'Outlet'].map((name, index) => ({ id: -index - 1, name, href: '/', cover: null }))
 
 function tiles(store: Store, items: { category: CategoryValue | null; image: { url: string } | null }[]) {
   const covers = new Map(store.categories.flatMap((category) => [category, ...(category.children?.data ?? [])]).map((category) => [category.id, category.category_cover]))
@@ -18,22 +19,35 @@ function tiles(store: Store, items: { category: CategoryValue | null; image: { u
 export default function Categories({ settings, store, preview }: Props) {
   const found = tiles(store, settings.items)
   const categories = found.length || !preview ? found : EXAMPLES
-  const { title, names = true } = settings
   if (!categories.length) return null
+  const rail = settings.layout === 'rail'
+  const columns = settings.columns ?? 4
+  const style = { '--columns': columns, '--shape': settings.shape ?? '3 / 4' } as CSSProperties
 
   return (
-    <section className="categories">
-      {title && <h2>{title}</h2>}
-      <ul>
-        {categories.map((category) => (
-          <li key={category.id}>
-            <Link href={category.href}>
-              <span className="category-cover">{category.cover && <Image src={category.cover} alt="" fill sizes="(min-width: 900px) 16vw, 40vw" />}</span>
-              <span className={names || !category.cover ? 'category-name' : 'sr-only'}>{category.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Frame className="categories" settings={settings} style={style}>
+      <div className="wrap" data-rail={rail || undefined}>
+        <div className="head-row">
+          <Head eyebrow={settings.eyebrow} title={settings.title} />
+          {rail && <RailControls />}
+        </div>
+        <ul className={rail ? 'tiles rail-track' : 'tiles'} data-track={rail || undefined}>
+          {categories.map((category, index) => (
+            <li key={category.id} className="tile">
+              <a href={category.href}>
+                <span className="tile-media">{category.cover && <Image src={category.cover} alt="" fill sizes={`(min-width: 900px) ${Math.round(100 / columns)}vw, 50vw`} />}</span>
+                <span className="tile-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="tile-name">
+                  {category.name}
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Frame>
   )
 }

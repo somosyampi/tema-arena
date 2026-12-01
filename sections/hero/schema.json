@@ -2,15 +2,184 @@
   "name": "Banner principal",
   "icon": "principal-banner",
   "pages": [
-    "home"
+    "home",
+    "page"
   ],
   "limit": 1,
   "settings": [
     {
       "id": "banners",
       "type": "banners",
-      "label": "Banners",
+      "label": "Imagens",
+      "help": "Nos formatos com texto, vale a primeira; só a imagem, todas viram um carrossel.",
       "max": 6
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "help": "Só a imagem serve às artes que já trazem o texto.",
+      "options": [
+        {
+          "value": "split",
+          "label": "Texto e foto em diagonal"
+        },
+        {
+          "value": "overlay",
+          "label": "Texto sobre a foto"
+        },
+        {
+          "value": "art",
+          "label": "Só a imagem"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Nova temporada"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "default": "Supere\nseus limites"
+    },
+    {
+      "id": "outline",
+      "type": "boolean",
+      "label": "Última linha vazada",
+      "default": true
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Tênis, roupas e acessórios para treinar mais forte, correr mais longe e chegar primeiro."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão principal",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Comprar agora"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão principal",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Botão secundário",
+      "group": "Botões",
+      "default": "Ver lançamentos"
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Link do botão secundário",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Altura",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "medium",
+          "label": "Média"
+        },
+        {
+          "value": "tall",
+          "label": "Alta"
+        },
+        {
+          "value": "full",
+          "label": "Tela cheia"
+        }
+      ],
+      "default": "tall"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento do texto",
+      "group": "Estilo",
+      "display": "buttons",
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "overlay",
+      "type": "number",
+      "label": "Escurecer a foto (%)",
+      "group": "Estilo",
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "id": "stripe",
+      "type": "boolean",
+      "label": "Faixa de acento na diagonal",
+      "group": "Estilo",
+      "visible_if": {
+        "layout": "split"
+      },
+      "default": true
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
     }
   ]
 }

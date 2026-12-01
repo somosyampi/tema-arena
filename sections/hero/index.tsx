@@ -1,31 +1,56 @@
 import type { Banner } from '@yampi/store-components/lib/home'
-import { fill } from '@yampi/store-components/lib/labels'
-import { useId, type CSSProperties } from 'react'
-import { Art, exampleBanner, type Props } from '../../src/shared'
-
-const LABELS = { region: 'Destaques', slide: 'Ir para o banner {index} de {total}' }
+import type { CSSProperties } from 'react'
+import { Art, Cta, Frame, Title, exampleBanner, type Props } from '../../src/shared'
+import { RailControls } from '../../src/rail'
 
 export default function Hero({ settings, store, preview }: Props) {
-  const id = useId()
-  const banners: Banner[] = settings.banners.length || !preview ? settings.banners : [exampleBanner(-1)]
-  const slides = banners.map((banner, index) => <Art key={banner.id} banner={banner} storeUrl={store.base_url} sizes="100vw" priority={index === 0} className="hero" />)
-  if (slides.length < 2) return slides[0] ?? null
+  const banners: Banner[] = settings.banners
+  const layout = settings.layout ?? 'split'
+
+  if (layout === 'art') {
+    const slides = banners.length || !preview ? banners : [exampleBanner(-1)]
+    if (!slides.length) return null
+    return (
+      <Frame className="hero hero-art" settings={settings} label="Destaques">
+        <div className="hero-slides" data-rail={slides.length > 1 || undefined}>
+          <ul className="rail-track" data-track>
+            {slides.map((banner, index) => (
+              <li key={banner.id}>
+                <Art banner={banner} storeUrl={store.base_url} sizes="100vw" priority={index === 0} />
+              </li>
+            ))}
+          </ul>
+          {slides.length > 1 && <RailControls labels={{ previous: 'Banner anterior', next: 'Próximo banner' }} />}
+        </div>
+      </Frame>
+    )
+  }
+
+  const banner = banners[0]
+  const style = { '--overlay': (settings.overlay ?? 45) / 100 } as CSSProperties
 
   return (
-    // ponytail: sem troca automática (o `slider_delay` do editor), que pede JavaScript; cada marcador é um link para a arte dele.
-    <div className="hero-carousel" style={{ '--slides': banners.length } as CSSProperties}>
-      <div className="hero-slides" role="region" aria-label={LABELS.region} tabIndex={0}>
-        {banners.map((banner, index) => (
-          <div key={banner.id} id={`${id}-${index}`}>
-            {slides[index]}
-          </div>
-        ))}
+    <Frame className="hero" settings={settings} style={style}>
+      <div className="hero-grid" data-layout={layout} data-height={settings.height ?? 'tall'} data-align={settings.align ?? 'left'} data-stripe={settings.stripe === false ? undefined : ''}>
+        <div className="hero-media">
+          {banner ? (
+            <Art banner={banner} storeUrl={store.base_url} sizes={layout === 'split' ? '(min-width: 900px) 60vw, 100vw' : '100vw'} priority linked={false} alt="" />
+          ) : (
+            <span className="hero-graphic" aria-hidden="true" />
+          )}
+        </div>
+        <div className="hero-body">
+          {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
+          <Title text={settings.title} outline={settings.outline} className="hero-title" />
+          {settings.text && <p className="hero-text">{settings.text}</p>}
+          {(settings.cta_label || settings.cta2_label) && (
+            <div className="actions">
+              <Cta label={settings.cta_label} link={settings.cta_link} storeUrl={store.base_url} />
+              <Cta label={settings.cta2_label} link={settings.cta2_link} storeUrl={store.base_url} ghost />
+            </div>
+          )}
+        </div>
       </div>
-      <nav className="hero-nav" aria-label={LABELS.region}>
-        {banners.map((banner, index) => (
-          <a key={banner.id} href={`#${id}-${index}`} aria-label={fill(LABELS.slide, { index: index + 1, total: banners.length })} />
-        ))}
-      </nav>
-    </div>
+    </Frame>
   )
 }

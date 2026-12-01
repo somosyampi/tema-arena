@@ -8,6 +8,25 @@
   "static": true,
   "settings": [
     {
+      "id": "tagline",
+      "type": "textarea",
+      "label": "Frase de impacto",
+      "help": "Cada linha do texto é uma linha da frase.",
+      "default": "Feito pra quem\nnão para"
+    },
+    {
+      "id": "outline",
+      "type": "boolean",
+      "label": "Última linha vazada",
+      "default": true
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Sobre a loja",
+      "help": "Vazio, vale a descrição da loja."
+    },
+    {
       "id": "whatsapp",
       "type": "boolean",
       "label": "WhatsApp",
@@ -20,14 +39,14 @@
       "type": "boolean",
       "label": "Telefone",
       "group": "Contato",
-      "default": false
+      "default": true
     },
     {
       "id": "email",
       "type": "boolean",
       "label": "E-mail",
       "group": "Contato",
-      "default": false
+      "default": true
     },
     {
       "id": "facebook",
@@ -69,6 +88,13 @@
       "type": "boolean",
       "label": "X (Twitter)",
       "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "payments",
+      "type": "boolean",
+      "label": "Formas de pagamento",
+      "group": "Rodapé final",
       "default": true
     }
   ]

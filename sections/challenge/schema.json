@@ -1,0 +1,158 @@
+{
+  "name": "Desafio com vídeo",
+  "icon": "youtube",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Desafio Arena"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "default": "30 dias\nem movimento"
+    },
+    {
+      "id": "outline",
+      "type": "boolean",
+      "label": "Última linha vazada",
+      "default": true
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Um treino por dia, metas semanais e prêmios para quem chegar ao fim. Inscreva-se e corra com a comunidade."
+    },
+    {
+      "id": "stats",
+      "type": "list",
+      "label": "Números",
+      "max": 4,
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "Número",
+          "default": "30"
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Legenda",
+          "default": "dias"
+        }
+      ],
+      "default": [
+        {
+          "value": "30",
+          "label": "dias de treino"
+        },
+        {
+          "value": "5 km",
+          "label": "por dia"
+        },
+        {
+          "value": "+2 mil",
+          "label": "atletas inscritos"
+        }
+      ]
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Quero participar"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "default": "/"
+    },
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Link do vídeo no YouTube",
+      "group": "Vídeo"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Capa",
+      "group": "Vídeo",
+      "help": "A imagem antes do play; vazio, vale a capa do YouTube. Sem vídeo, ela aparece sozinha.",
+      "max": 1
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Vídeo à esquerda",
+      "group": "Vídeo",
+      "default": false
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

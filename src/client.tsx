@@ -4,12 +4,12 @@ import { CookieNotice } from '@yampi/store-components/cookie-notice'
 import { ProductView } from '@yampi/store-components/product-view'
 import { QuickBuy } from '@yampi/store-components/quick-buy'
 import { SearchBox } from '@yampi/store-components/search'
-import { Video } from '@yampi/store-components/video'
 import type { ComponentType, ReactNode } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
+import { RailControls } from './rail'
 
-const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, ProductView, QuickBuy, SearchBox, Video }
+const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, ProductView, QuickBuy, RailControls, SearchBox }
 
 // ponytail: as ilhas são desenhadas de novo no navegador, não hidratadas: um portal por ilha, todas sob o mesmo
 // CartProvider, para dividirem a sacola. Hidratar sem trocar o HTML pede o formato do React Server Components.
@@ -46,3 +46,14 @@ if (marker) {
     flushSync(() => root.render(<CartProvider {...props}>{[...portals]}</CartProvider>))
   }
 }
+
+// ponytail: o guia de tamanhos abre pelo command/commandfor do HTML; este trecho só serve ao navegador que ainda não os
+// conhece (Safari antes do 26.2), e some quando ele sair de uso.
+if (!('command' in HTMLButtonElement.prototype))
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest?.('button[commandfor]')
+    const dialog = button && document.getElementById(button.getAttribute('commandfor')!)
+    if (!(dialog instanceof HTMLDialogElement)) return
+    if (button.getAttribute('command') === 'show-modal') dialog.showModal()
+    else if (button.getAttribute('command') === 'close') dialog.close()
+  })

@@ -1,0 +1,147 @@
+{
+  "name": "Atletas",
+  "icon": "stars",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Time Arena"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Quem treina\ncom a gente"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Atletas",
+      "max": 8,
+      "fields": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Foto"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome",
+          "default": "Nome do atleta"
+        },
+        {
+          "id": "role",
+          "type": "text",
+          "label": "Modalidade",
+          "default": "Modalidade"
+        },
+        {
+          "id": "quote",
+          "type": "textarea",
+          "label": "Depoimento"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Opcional, como o perfil do atleta ou a coleção que ele usa."
+        }
+      ],
+      "default": [
+        {
+          "name": "Marina Costa",
+          "role": "Maratonista",
+          "quote": "Fiz meus últimos 42 km com o mesmo tênis do primeiro treino. Conforto do começo ao fim."
+        },
+        {
+          "name": "Rafael Lima",
+          "role": "Triatleta",
+          "quote": "Roupa que seca rápido e não atrapalha a transição. É o que eu preciso na prova."
+        },
+        {
+          "name": "Júlia Andrade",
+          "role": "Treino funcional",
+          "quote": "Estabilidade para o agachamento e leveza para os saltos. Virou meu par oficial."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "rail",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "scheme",
+      "type": "select",
+      "label": "Cores",
+      "group": "Estilo",
+      "help": "Padrão e superfície seguem as cores do tema; acento pinta a seção com a cor de destaque.",
+      "options": [
+        {
+          "value": "base",
+          "label": "Padrão"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        }
+      ],
+      "default": "base"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaçamento",
+      "group": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

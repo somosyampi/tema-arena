@@ -5,16 +5,40 @@
       "type": "hero"
     },
     {
+      "id": "marquee",
+      "type": "marquee"
+    },
+    {
+      "id": "sports",
+      "type": "sports"
+    },
+    {
       "id": "shelf",
       "type": "shelf"
     },
     {
-      "id": "story",
-      "type": "story"
+      "id": "promo",
+      "type": "promo"
     },
     {
-      "id": "perks",
-      "type": "perks"
+      "id": "tech",
+      "type": "tech"
+    },
+    {
+      "id": "athletes",
+      "type": "athletes"
+    },
+    {
+      "id": "challenge",
+      "type": "challenge"
+    },
+    {
+      "id": "categories",
+      "type": "categories"
+    },
+    {
+      "id": "faq",
+      "type": "faq"
     }
   ]
 }
