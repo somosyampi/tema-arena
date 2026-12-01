@@ -49,6 +49,9 @@ trabalhar no tema.
    respeita `prefers-reduced-motion` e, se for ao rolar, `--motion-timeline`.
 10. **Fonte nova** entra em `styles/fonts.css`, no select das configurações e na lista de pré-carga do
     `src/index.tsx`, que só pede o arquivo latin das famílias que a loja escolheu.
+11. **Os estilos do cabeçalho, da sacola, do rodapé, do card, da galeria e dos filtros são configurações
+    globais**, porque o preset só troca as globais. Cada estilo vira um `data-*` no HTML, e o CSS dele vale em
+    qualquer preset.
 
 ## Antes de dar por pronto
 

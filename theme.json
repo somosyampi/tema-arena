@@ -17,7 +17,7 @@
       "Três estilos prontos: Lima, Laranja e Gelo, o claro",
       "Compre por esporte, tecnologia e performance, atletas e desafio com vídeo",
       "Guia de tamanhos com tabelas de medidas na página do produto",
-      "Cores, fontes, botões, cards e cabeçalho ajustáveis no editor",
+      "Dois ou três estilos de cabeçalho, sacola, rodapé, card, galeria e filtros",
       "Carrosséis, faixas promocionais e letreiro em movimento",
       "Filtros, ordenação e páginas numeradas nas categorias e na busca",
       "Rápido no celular: um CSS só e JavaScript só onde precisa"
@@ -32,7 +32,9 @@
       { "src": "catalogo/produto-computador.webp", "alt": "Página de produto no computador, com a numeração e o guia de tamanhos" },
       { "src": "catalogo/produto-celular.webp", "alt": "Página de produto no celular" },
       { "src": "catalogo/categoria-computador.webp", "alt": "Categoria Bolsas no computador, com as subcategorias e a ordenação" },
-      { "src": "catalogo/categoria-celular.webp", "alt": "Categoria Bolsas no celular" }
+      { "src": "catalogo/categoria-celular.webp", "alt": "Categoria Bolsas no celular" },
+      { "src": "catalogo/estilo-laranja.webp", "alt": "Estilo Laranja: cabeçalho em duas linhas, transparente sobre o banner" },
+      { "src": "catalogo/estilo-gelo.webp", "alt": "Estilo Gelo, o claro: cabeçalho mínimo, com o menu na gaveta, e botões arredondados" }
     ]
   }
 }

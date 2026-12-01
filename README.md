@@ -5,10 +5,13 @@ com acento lima, títulos condensados em itálico e cortes diagonais.
 
 ## O que o tema traz
 
-- Três presets com estilos diferentes: **Lima** (preto e lima), **Laranja** (grafite e laranja, títulos em Saira)
-  e **Gelo** (claro, azul cobalto, botões em pílula e sem diagonais).
-- Configurações de cores, tipografia, botões, layout, card de produto, cabeçalho e sacola no editor visual, e
-  cores, alinhamento e espaçamento em cada seção.
+- Três presets, cada um com outra combinação de estilos: **Lima** (preto e lima), **Laranja** (grafite e laranja,
+  títulos em Saira) e **Gelo** (claro, azul cobalto, botões em pílula e sem diagonais).
+- Estilos para escolher no editor: cabeçalho em linha, em duas linhas ou mínimo, fixo ao rolar e transparente
+  sobre o banner; menu do celular em gaveta ou em tela cheia; sacola lateral, em janela ou compacta; rodapé em
+  colunas, centralizado ou com a marca; card clássico, em bloco ou sobre a foto; galeria ao lado, embaixo ou em
+  grade, com as informações em acordeão ou em abas; filtros em gaveta, na lateral ou no topo.
+- Configurações de cores, tipografia, botões e layout, e cores, alinhamento e espaçamento em cada seção.
 - Seções da página inicial: banner principal, carrossel de imagens, banners e faixa promocionais, vitrine de
   produtos, produtos em destaque, lista de categorias, imagem com texto, texto, chamada com botão, depoimentos,
   perguntas frequentes, benefícios, vídeo e letreiro.
