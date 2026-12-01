@@ -7,6 +7,25 @@
   "static": true,
   "settings": [
     {
+      "id": "gallery",
+      "type": "select",
+      "label": "Miniaturas das fotos",
+      "group": "Fotos",
+      "display": "buttons",
+      "help": "No celular, as miniaturas ficam sempre embaixo.",
+      "options": [
+        {
+          "value": "side",
+          "label": "Ao lado"
+        },
+        {
+          "value": "below",
+          "label": "Embaixo"
+        }
+      ],
+      "default": "side"
+    },
+    {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
@@ -59,6 +78,186 @@
       "max": 20,
       "step": 1,
       "default": 5
+    },
+    {
+      "id": "highlights",
+      "type": "list",
+      "label": "Vantagens abaixo do botão",
+      "group": "Compra",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "shipment",
+              "label": "Frete / Entrega",
+              "image": "/icons/shipment.svg"
+            },
+            {
+              "value": "credit-card",
+              "label": "Pagamento cartão",
+              "image": "/icons/credit-card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pagamento pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "lock",
+              "label": "Segurança",
+              "image": "/icons/lock.svg"
+            },
+            {
+              "value": "refresh",
+              "label": "Troca / Devolução",
+              "image": "/icons/refresh.svg"
+            },
+            {
+              "value": "support",
+              "label": "Suporte / Atendimento",
+              "image": "/icons/support.svg"
+            },
+            {
+              "value": "money",
+              "label": "Desconto / Preço",
+              "image": "/icons/money.svg"
+            },
+            {
+              "value": "star-rating",
+              "label": "Favorito / Qualidade",
+              "image": "/icons/star-rating.svg"
+            },
+            {
+              "value": "billet",
+              "label": "Pagamento boleto",
+              "image": "/icons/billet.svg"
+            },
+            {
+              "value": "clock",
+              "label": "Prazo / Tempo",
+              "image": "/icons/clock.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente / Brinde",
+              "image": "/icons/gift.svg"
+            },
+            {
+              "value": "package",
+              "label": "Produto / Embalagem",
+              "image": "/icons/package.svg"
+            }
+          ],
+          "default": "shipment"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto",
+          "default": "Vantagem"
+        }
+      ],
+      "default": [
+        {
+          "icon": "shipment",
+          "text": "Frete grátis acima de R$ 299"
+        },
+        {
+          "icon": "refresh",
+          "text": "Primeira troca grátis em 30 dias"
+        },
+        {
+          "icon": "lock",
+          "text": "Compra segura"
+        }
+      ]
+    },
+    {
+      "id": "size_guide",
+      "type": "boolean",
+      "label": "Mostrar o guia de tamanhos",
+      "group": "Guia de tamanhos",
+      "help": "Um botão na página abre as tabelas de medidas.",
+      "default": true
+    },
+    {
+      "id": "size_guide_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Guia de tamanhos",
+      "default": "Guia de tamanhos"
+    },
+    {
+      "id": "size_guide_title",
+      "type": "text",
+      "label": "Título",
+      "group": "Guia de tamanhos",
+      "default": "Encontre seu tamanho"
+    },
+    {
+      "id": "size_guide_text",
+      "type": "richtext",
+      "label": "Como medir",
+      "group": "Guia de tamanhos",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Meça o corpo com uma fita métrica, sem apertar. Para calçados, meça o pé do calcanhar até a ponta do dedo maior. Se ficar entre dois tamanhos, escolha o maior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size_table_title",
+      "type": "text",
+      "label": "Tabela 1: título",
+      "group": "Guia de tamanhos",
+      "default": "Roupas"
+    },
+    {
+      "id": "size_table_for",
+      "type": "text",
+      "label": "Tabela 1: variações",
+      "group": "Guia de tamanhos",
+      "help": "Os nomes das variações que usam esta tabela, separados por vírgula. Vazio, vale para todo produto com variação.",
+      "default": "Tamanho"
+    },
+    {
+      "id": "size_table",
+      "type": "textarea",
+      "label": "Tabela 1: medidas",
+      "group": "Guia de tamanhos",
+      "help": "Uma linha por tamanho, com as colunas separadas por | ou ;. A primeira linha é o cabeçalho.",
+      "default": "Tamanho | Peito (cm) | Cintura (cm) | Quadril (cm)\nPP | 80 a 86 | 64 a 70 | 86 a 92\nP | 86 a 92 | 70 a 76 | 92 a 98\nM | 92 a 98 | 76 a 82 | 98 a 104\nG | 98 a 104 | 82 a 88 | 104 a 110\nGG | 104 a 112 | 88 a 96 | 110 a 118\nXGG | 112 a 120 | 96 a 104 | 118 a 126"
+    },
+    {
+      "id": "size_table_2_title",
+      "type": "text",
+      "label": "Tabela 2: título",
+      "group": "Guia de tamanhos",
+      "default": "Calçados"
+    },
+    {
+      "id": "size_table_2_for",
+      "type": "text",
+      "label": "Tabela 2: variações",
+      "group": "Guia de tamanhos",
+      "default": "Numeração, Número"
+    },
+    {
+      "id": "size_table_2",
+      "type": "textarea",
+      "label": "Tabela 2: medidas",
+      "group": "Guia de tamanhos",
+      "default": "Numeração | Comprimento do pé (cm)\n34 | 22,0 a 22,7\n35 | 22,8 a 23,4\n36 | 23,5 a 24,0\n37 | 24,1 a 24,7\n38 | 24,8 a 25,4\n39 | 25,5 a 26,0\n40 | 26,1 a 26,7\n41 | 26,8 a 27,4\n42 | 27,5 a 28,0\n43 | 28,1 a 28,7\n44 | 28,8 a 29,4"
     },
     {
       "id": "show_kits",

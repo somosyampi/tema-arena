@@ -22,7 +22,7 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left"
     },
     {
       "id": "show_breadcrumbs",
@@ -43,8 +43,8 @@
       "type": "boolean",
       "label": "Atalhos para as subcategorias",
       "group": "Topo",
-      "default": true,
-      "help": "Nas páginas de categoria que têm subcategorias."
+      "help": "Nas páginas de categoria que têm subcategorias.",
+      "default": true
     },
     {
       "id": "columns",
@@ -54,7 +54,7 @@
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "id": "columns_mobile",
@@ -72,22 +72,22 @@
       "label": "Filtros",
       "group": "Filtros",
       "display": "buttons",
+      "help": "No celular, os filtros abrem sempre num painel.",
       "options": [
-        {
-          "value": "sidebar",
-          "label": "Na lateral"
-        },
         {
           "value": "drawer",
           "label": "Num painel"
+        },
+        {
+          "value": "sidebar",
+          "label": "Na lateral"
         },
         {
           "value": "hidden",
           "label": "Esconder"
         }
       ],
-      "default": "sidebar",
-      "help": "No celular, os filtros abrem sempre num painel."
+      "default": "drawer"
     },
     {
       "id": "sort_best_sellers",
@@ -129,8 +129,8 @@
       "type": "boolean",
       "label": "Descrição da categoria ou coleção",
       "group": "Descrição",
-      "default": true,
-      "help": "No fim da primeira página."
+      "help": "No fim da primeira página.",
+      "default": true
     }
   ]
 }

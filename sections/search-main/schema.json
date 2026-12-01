@@ -11,8 +11,8 @@
       "type": "text",
       "label": "Título",
       "group": "Topo",
-      "default": "Resultados para “{busca}”",
-      "help": "{busca} vira o termo buscado."
+      "help": "{busca} vira o termo buscado.",
+      "default": "Resultados para “{busca}”"
     },
     {
       "id": "title_align",
@@ -30,7 +30,7 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left"
     },
     {
       "id": "show_breadcrumbs",
@@ -54,7 +54,7 @@
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "id": "columns_mobile",
@@ -72,22 +72,22 @@
       "label": "Filtros",
       "group": "Filtros",
       "display": "buttons",
+      "help": "No celular, os filtros abrem sempre num painel.",
       "options": [
-        {
-          "value": "sidebar",
-          "label": "Na lateral"
-        },
         {
           "value": "drawer",
           "label": "Num painel"
+        },
+        {
+          "value": "sidebar",
+          "label": "Na lateral"
         },
         {
           "value": "hidden",
           "label": "Esconder"
         }
       ],
-      "default": "sidebar",
-      "help": "No celular, os filtros abrem sempre num painel."
+      "default": "drawer"
     },
     {
       "id": "sort_best_sellers",
@@ -129,15 +129,15 @@
       "type": "text",
       "label": "Mensagem",
       "group": "Sem resultados",
-      "default": "Nenhuma peça encontrada para “{busca}”."
+      "default": "Nenhum produto encontrado para “{busca}”."
     },
     {
       "id": "show_popular",
       "type": "boolean",
       "label": "Sugerir os mais buscados",
       "group": "Sem resultados",
-      "default": true,
-      "help": "Os termos mais buscados da loja, também na busca curta demais."
+      "help": "Os termos mais buscados da loja, também na busca curta demais.",
+      "default": true
     },
     {
       "id": "popular_title",
