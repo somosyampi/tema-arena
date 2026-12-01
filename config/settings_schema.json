@@ -837,6 +837,46 @@
     "help": "O botão de sacola no card, que adiciona o produto sem variações sem abrir a página dele."
   },
   {
+    "id": "product_gallery",
+    "type": "select",
+    "label": "Galeria",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "side",
+        "label": "Miniaturas ao lado"
+      },
+      {
+        "value": "below",
+        "label": "Miniaturas embaixo"
+      },
+      {
+        "value": "grid",
+        "label": "Fotos em grade"
+      }
+    ],
+    "default": "side",
+    "help": "Em grade, a foto principal vem grande e as outras em duas colunas. No celular, as miniaturas ficam sempre embaixo."
+  },
+  {
+    "id": "product_info",
+    "type": "select",
+    "label": "Descrição, detalhes e entrega",
+    "group": "Página de produto",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "accordion",
+        "label": "Em acordeão"
+      },
+      {
+        "value": "tabs",
+        "label": "Em abas"
+      }
+    ],
+    "default": "accordion"
+  },
+  {
     "id": "cart_layout",
     "type": "select",
     "label": "Formato",

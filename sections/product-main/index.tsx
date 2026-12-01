@@ -6,20 +6,69 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import type { ReactNode } from 'react'
 import { Icon, type Props, type Settings } from '../../src/shared'
+import Image from '../../src/shims/image'
 import { SizeGuide } from '../../src/size-guide'
 import { VideoFrame } from '../../src/video'
 
 const PHOTO_SIZES = '(min-width: 900px) 46vw, 92vw'
 const THUMB = { width: 72, height: 72 }
 
+function Panels({ panels, tabs, open }: { panels: { id: string; title: string; body: ReactNode }[]; tabs: boolean; open: boolean }) {
+  if (!tabs || panels.length < 2)
+    return panels.map((panel, index) => (
+      <Accordion key={panel.id} title={panel.title} open={open && index === 0}>
+        {panel.body}
+      </Accordion>
+    ))
+
+  // Abas de rádio: trocam o painel só com CSS, e as setas do teclado passam de uma para a outra.
+  return (
+    <div className="pdp-tabs">
+      {panels.map((panel, index) => [
+        <input key={`campo-${panel.id}`} type="radio" name="pdp-info" id={`aba-${panel.id}`} defaultChecked={index === 0} />,
+        <label key={`nome-${panel.id}`} htmlFor={`aba-${panel.id}`}>
+          {panel.title}
+        </label>,
+      ])}
+      {panels.map((panel) => (
+        <section key={panel.id} className="pdp-panel" aria-label={panel.title}>
+          {panel.body}
+        </section>
+      ))}
+    </div>
+  )
+}
+
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
+  const gallery = model.settings.product_gallery ?? 'side'
   const highlights = (settings.highlights as Settings[]).filter((item) => item.text)
+  const panels = [
+    product.description && { id: 'descricao', title: 'Descrição', body: <Prose html={product.description} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes técnicos', body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      id: 'entrega',
+      title: 'Entrega e trocas',
+      body: (
+        <div className="prose">
+          <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+          <ul>
+            {store.pages.map((page) => (
+              <li key={page.slug}>
+                <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
+  ].filter((panel): panel is { id: string; title: string; body: ReactNode } => !!panel)
 
   return (
-    <div className="pdp" data-gallery={settings.gallery ?? 'side'}>
+    <div className="pdp" data-gallery={gallery}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -70,31 +119,19 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola' }} />)}
         {settings.show_video && product.video && <VideoFrame url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {product.description && (
-          <Accordion title="Descrição" open={settings.description_open}>
-            <Prose html={product.description} />
-          </Accordion>
-        )}
-        {settings.show_specifications && product.specifications && (
-          <Accordion title="Detalhes técnicos">
-            <Prose html={product.specifications} />
-          </Accordion>
-        )}
-        {settings.show_shipping && (
-          <Accordion title="Entrega e trocas">
-            <div className="prose">
-              <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
-              <ul>
-                {store.pages.map((page) => (
-                  <li key={page.slug}>
-                    <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Accordion>
-        )}
+        <Panels panels={panels} tabs={model.settings.product_info === 'tabs'} open={settings.description_open !== false} />
       </ProductView>
+
+      {/* ponytail: a grade mostra as fotos do produto; a do SKU escolhido troca só a foto grande, que é da ProductView. */}
+      {gallery === 'grid' && product.images.length > 1 && (
+        <ul className="pdp-grid">
+          {product.images.slice(1).map((image) => (
+            <li key={image.url}>
+              <Image src={image.url} alt="" fill sizes="(min-width: 900px) 24vw, 46vw" />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
