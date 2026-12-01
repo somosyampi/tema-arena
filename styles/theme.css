@@ -155,8 +155,7 @@ button {
   outline-offset: -2px;
 }
 
-.sr-only,
-.tabs > section > h2 {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -236,7 +235,6 @@ yampi-section:has(> [data-scheme]) + yampi-section > [data-scheme] {
 .byline strong,
 .ftr-heading,
 .size-guide-open,
-.tabs > label,
 .athlete-role,
 .spec-title,
 .stats dt {
@@ -3947,6 +3945,10 @@ button.gallery-main:enabled {
   }
 }
 
+.feedback .reviews + .questions {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
 .combos-section .combos > h2,
 .feedback .reviews > h2,
 .feedback .questions > h2 {
@@ -4031,53 +4033,6 @@ button.gallery-main:enabled {
 
 .combo-total .button {
   margin-top: 14px;
-}
-
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 40px;
-}
-
-.tabs > input {
-  position: absolute;
-  opacity: 0;
-}
-
-.tabs > label {
-  position: relative;
-  padding-bottom: 16px;
-  color: var(--fg2);
-  font: var(--heading-style, italic) var(--heading-weight, 800) clamp(28px, 3vw, 40px) / 1 var(--heading);
-  cursor: pointer;
-}
-
-.tabs > label span {
-  margin-left: 4px;
-  font-size: 0.5em;
-  vertical-align: top;
-}
-
-.tabs > input:checked + label {
-  color: var(--fg);
-  box-shadow: inset 0 -4px var(--c-accent);
-}
-
-.tabs > input:focus-visible + label {
-  outline: 2px solid var(--fg);
-  outline-offset: 3px;
-}
-
-.tabs > section {
-  flex: 0 0 100%;
-  margin-top: -1px;
-  padding-top: clamp(28px, 4vw, 48px);
-  border-top: 1px solid var(--bd);
-}
-
-.tab-reviews:not(:checked) ~ .reviews,
-.tab-questions:not(:checked) ~ .questions {
-  display: none;
 }
 
 .reviews-summary {
