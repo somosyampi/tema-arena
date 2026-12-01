@@ -1334,6 +1334,15 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
 
 .hero-grid[data-layout='split'] .hero-media {
   aspect-ratio: 4 / 4.2;
+}
+
+@media (min-width: 600px) {
+  .hero-grid[data-layout='split'] .hero-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.hero-grid[data-layout='split'] .hero-media {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut, 1) * 12vw), 0 100%);
 }
 
@@ -3678,6 +3687,13 @@ a[aria-current] .swatch {
 .gallery {
   position: relative;
   min-width: 0;
+}
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .gallery {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
 }
 
 .gallery-main {
