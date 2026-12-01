@@ -21,18 +21,20 @@ export function Card({ product, settings, sizes = CARD_SIZES, eager = false }: C
 
   return (
     <li className="card">
-      <a href={`/${product.slug}/p`} className="card-link">
-        <span className="card-media">
-          {image && <Image src={image.url} alt="" fill sizes={sizes} loading={loading} />}
-          {settings.card_hover !== false && alternate && <Image className="card-alt" src={alternate.url} alt="" fill sizes={sizes} />}
-          {prices.has_promotion && prices.percent_discount >= 1 && <span className="card-tag">−{Math.round(prices.percent_discount)}%</span>}
-          <Flags flags={product.flags?.data} />
-        </span>
-        <span className="card-name">{product.name}</span>
-      </a>
-      {product.total_approved_reviews ? <Rating value={product.rating} count={product.total_approved_reviews} /> : null}
-      <Price prices={prices} />
-      {installments && <p className="card-installments">{installments}</p>}
+      <span className="card-media">
+        {image && <Image src={image.url} alt="" fill sizes={sizes} loading={loading} />}
+        {settings.card_hover !== false && alternate && <Image className="card-alt" src={alternate.url} alt="" fill sizes={sizes} />}
+        {prices.has_promotion && prices.percent_discount >= 1 && <span className="card-tag">−{Math.round(prices.percent_discount)}%</span>}
+        <Flags flags={product.flags?.data} />
+      </span>
+      <div className="card-info">
+        <a href={`/${product.slug}/p`} className="card-name">
+          {product.name}
+        </a>
+        {product.total_approved_reviews ? <Rating value={product.rating} count={product.total_approved_reviews} /> : null}
+        <Price prices={prices} />
+        {installments && <p className="card-installments">{installments}</p>}
+      </div>
       {quick && <QuickBuy skuId={quick} name={product.name} labels={LABELS} />}
     </li>
   )

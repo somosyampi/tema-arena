@@ -33,7 +33,7 @@
     "button_radius": 32,
     "radius": 12,
     "diagonals": 0,
-    "card_style": "outline",
+    "card_style": "block",
     "card_ratio": "1 / 1",
     "header_style": "minimal",
     "menu_mobile": "drawer",

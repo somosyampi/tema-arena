@@ -724,18 +724,19 @@
     "options": [
       {
         "value": "plain",
-        "label": "Simples"
+        "label": "Clássico"
       },
       {
         "value": "block",
         "label": "Em bloco"
       },
       {
-        "value": "outline",
-        "label": "Com borda"
+        "value": "overlay",
+        "label": "Sobre a foto"
       }
     ],
-    "default": "plain"
+    "default": "plain",
+    "help": "Clássico deixa as informações embaixo da foto; em bloco, num painel; sobre a foto, numa faixa escura em cima dela."
   },
   {
     "id": "card_align",

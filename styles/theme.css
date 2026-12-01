@@ -1681,24 +1681,85 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
 
 .cards[data-card='block'] .card {
   padding: 8px 8px 18px;
+  border: 1px solid var(--bd);
   border-radius: var(--r);
   background: var(--card-bg);
 }
 
-.cards[data-card='outline'] .card {
-  padding: 8px 8px 18px;
-  border: 1px solid var(--bd);
+.cards[data-card='overlay'] .card {
+  overflow: hidden;
   border-radius: var(--r);
 }
 
-.card-link {
-  display: block;
+.cards[data-card='overlay'] .card-media {
+  margin: 0;
+}
+
+.cards[data-card='overlay'] .card-info {
+  --fg2: rgb(255 255 255 / 0.76);
+  --mark: #fff;
+  --bd: rgb(255 255 255 / 0.3);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  background: linear-gradient(transparent 42%, rgb(0 0 0 / 0.86) 82%);
+  color: #fff;
+}
+
+.cards[data-card='overlay'] .card-name {
+  font-weight: 700;
+}
+
+.cards[data-card='overlay'] .card {
+  container-type: inline-size;
+}
+
+@container (max-width: 260px) {
+  .cards[data-card='overlay'] .card-info {
+    padding: 10px;
+  }
+
+  .cards[data-card='overlay'] .card-name {
+    font-size: 14px;
+  }
+
+  .cards[data-card='overlay'] .price {
+    font-size: 18px;
+  }
+
+  .cards[data-card='overlay'] .card-installments {
+    display: none;
+  }
+}
+
+.card-info {
   width: 100%;
+}
+
+.card-name::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+}
+
+.card-name:focus-visible {
+  outline: none;
+}
+
+.card:has(.card-name:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
 }
 
 .card-media {
   position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: var(--card-ratio, 1 / 1);
   margin-bottom: 14px;
   overflow: hidden;
@@ -1718,15 +1779,15 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   opacity: 0;
 }
 
-.card-link:hover .card-media img {
+.card:hover .card-media img {
   scale: 1.05;
 }
 
-.card-link:hover .card-media:has(.card-alt) img:first-child {
+.card:hover .card-media:has(.card-alt) img:first-child {
   opacity: 0;
 }
 
-.card-link:hover .card-alt {
+.card:hover .card-alt {
   opacity: 1;
 }
 
@@ -1835,6 +1896,7 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   color: var(--c-on-accent);
   isolation: isolate;
   transition:
@@ -1857,7 +1919,7 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   height: 22px;
 }
 
-.cards:is([data-card='block'], [data-card='outline']) .quick-buy {
+.cards[data-card='block'] .quick-buy {
   top: 18px;
   right: 18px;
 }

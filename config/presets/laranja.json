@@ -33,7 +33,7 @@
     "button_radius": 2,
     "radius": 2,
     "diagonals": 1,
-    "card_style": "block",
+    "card_style": "overlay",
     "card_ratio": "4 / 5",
     "header_style": "stacked",
     "menu_mobile": "full",
