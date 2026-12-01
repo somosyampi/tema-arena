@@ -39,6 +39,7 @@
     "menu_mobile": "full",
     "header_sticky": true,
     "header_transparent": true,
-    "cart_layout": "modal"
+    "cart_layout": "modal",
+    "footer_style": "brand"
   }
 }

@@ -39,6 +39,7 @@
     "menu_mobile": "drawer",
     "header_sticky": true,
     "header_transparent": false,
-    "cart_layout": "dropdown"
+    "cart_layout": "dropdown",
+    "footer_style": "centered"
   }
 }

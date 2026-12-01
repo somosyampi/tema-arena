@@ -298,6 +298,27 @@
     "help": "Vazio, segue o texto sobre o acento."
   },
   {
+    "id": "footer_style",
+    "type": "select",
+    "label": "Estilo",
+    "group": "Rodapé",
+    "options": [
+      {
+        "value": "columns",
+        "label": "Frase de impacto e colunas"
+      },
+      {
+        "value": "centered",
+        "label": "Mínimo e centralizado"
+      },
+      {
+        "value": "brand",
+        "label": "Marca grande"
+      }
+    ],
+    "default": "columns"
+  },
+  {
     "id": "color_footer",
     "type": "color",
     "label": "Fundo",

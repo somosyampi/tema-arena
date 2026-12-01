@@ -2963,6 +2963,79 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   font-size: 13px;
 }
 
+.ftr-contact li a {
+  display: inline-block;
+  padding: 5px 0;
+}
+
+.ftr[data-style='centered'] .ftr-inner {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  text-align: center;
+}
+
+.ftr[data-style='centered'] .ftr-name {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 56px);
+}
+
+.ftr-about {
+  max-width: 54ch;
+  color: var(--fg2);
+}
+
+.ftr-links ul,
+.ftr[data-style='centered'] .ftr-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  justify-content: center;
+}
+
+.ftr-links a {
+  display: inline-block;
+  padding: 6px 0;
+  font: var(--heading-style, italic) var(--heading-weight, 800) 16px/1.2 var(--label);
+  letter-spacing: 0.04em;
+  text-transform: var(--label-case, uppercase);
+}
+
+.ftr-links a:hover {
+  color: var(--hl);
+}
+
+.ftr[data-style='centered'] .ftr-social {
+  justify-content: center;
+}
+
+.ftr[data-style='centered'] .ftr-bottom {
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.ftr[data-style='brand'] .ftr-about .ftr-social {
+  margin-top: 20px;
+}
+
+.ftr-brand {
+  margin: clamp(8px, 2vw, 24px) 0 clamp(20px, 3vw, 40px);
+  color: transparent;
+  font: var(--heading-style, italic) var(--heading-weight, 800) min(16vw, calc(88vw / (var(--chars, 10) * var(--char-w, 0.7)))) / 0.8 var(--heading);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: max(1.5px, 0.012em) var(--fg);
+}
+
+@media (min-width: 1500px) {
+  .ftr-brand {
+    font-size: min(240px, calc(1300px / (var(--chars, 10) * var(--char-w, 0.7))));
+  }
+}
+
 .payments {
   display: flex;
   flex-wrap: wrap;

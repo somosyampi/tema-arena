@@ -11,7 +11,7 @@
       "id": "tagline",
       "type": "textarea",
       "label": "Frase de impacto",
-      "help": "Cada linha do texto é uma linha da frase.",
+      "help": "Aparece no estilo de rodapé com frase de impacto, nas configurações do tema. Cada linha do texto é uma linha da frase.",
       "default": "Feito pra quem\nnão para"
     },
     {
