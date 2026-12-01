@@ -741,6 +741,7 @@ body:not(:has(main[data-page='home'])) .notice[data-only-home] {
   min-width: 24px;
   height: 22px;
   padding: 0 6px;
+  border-radius: calc(var(--btn-radius, 0) * 1px);
   background: var(--c-accent);
   color: var(--c-on-accent);
   font: var(--heading-style, italic) var(--heading-weight, 800) 13px/1 var(--label);
@@ -1604,6 +1605,7 @@ body:not(:has(main[data-page='home'])) .notice[data-only-home] {
   top: 10px;
   left: 12px;
   padding: 6px 9px;
+  border-radius: calc(var(--radius, 0) * 0.5px);
   background: var(--c-sale);
   color: var(--c-sale-text);
   font: var(--heading-style, italic) var(--heading-weight, 800) 14px/1 var(--label);
@@ -1704,6 +1706,7 @@ body:not(:has(main[data-page='home'])) .notice[data-only-home] {
   position: absolute;
   inset: 0;
   z-index: -1;
+  border-radius: calc(var(--btn-radius, 0) * 1px);
   background: var(--c-accent);
   content: '';
   transform: skewX(var(--slant));
