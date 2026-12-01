@@ -826,12 +826,16 @@
         "label": "Lateral"
       },
       {
+        "value": "modal",
+        "label": "Janela"
+      },
+      {
         "value": "dropdown",
-        "label": "Flutuante"
+        "label": "Compacta"
       }
     ],
     "default": "drawer",
-    "help": "Lateral abre de lado, melhor no celular; flutuante desce do ícone da sacola."
+    "help": "Lateral abre de lado; janela, no centro da tela; compacta, logo abaixo do ícone da sacola."
   },
   {
     "id": "cart_item_savings",
