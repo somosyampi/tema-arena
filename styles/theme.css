@@ -2472,6 +2472,7 @@ body:has(.hdr[data-transparent]) main[data-page='home'] > yampi-section:first-of
   position: absolute;
   inset: 0;
   z-index: -1;
+  border-radius: calc(var(--btn-radius, 0) * 1px);
   background: var(--c-accent);
   content: '';
   transform: skewX(var(--slant));
