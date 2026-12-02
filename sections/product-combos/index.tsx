@@ -7,8 +7,8 @@ export default function ProductCombos({ settings, model, preview }: Props) {
 
   return (
     <Frame className="combos-section" settings={settings}>
-      <div className="wrap">
-        <Combos combos={model.product.combos} />
+      <div className="wrap" data-combos={settings.style}>
+        <Combos combos={model.product.combos} labels={settings.title ? { title: settings.title } : undefined} />
       </div>
     </Frame>
   )

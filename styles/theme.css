@@ -4077,6 +4077,23 @@ button.gallery-main:enabled {
   white-space: nowrap;
 }
 
+.pdp[data-tiers='cards'] .tiers ul {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.pdp[data-tiers='cards'] .tiers button {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.pdp[data-tiers='cards'] .tiers button > :last-child {
+  white-space: normal;
+}
+
 .customizations {
   margin: 26px 0 0;
   padding: 0;
@@ -4343,6 +4360,21 @@ button.gallery-main:enabled {
   width: 100%;
 }
 
+.pdp[data-kits='boxed'] .kit {
+  border-color: transparent;
+  background: var(--c-surface);
+  box-shadow: inset 4px 0 var(--c-accent);
+}
+
+.pdp[data-kits='boxed'] .kit .button-ghost {
+  color: var(--btn-fg);
+}
+
+.pdp[data-kits='boxed'] .kit .button-ghost::before {
+  background: var(--btn-bg);
+  box-shadow: none;
+}
+
 @media (min-width: 900px) {
   .product {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -4514,6 +4546,13 @@ button.gallery-main:enabled {
 
 .combo + .combo {
   margin-top: 16px;
+}
+
+[data-combos='plain'] .combo {
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-block: 1px solid var(--bd);
+  border-radius: 0;
+  background: none;
 }
 
 .combo-items {

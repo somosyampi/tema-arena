@@ -241,6 +241,85 @@
       "default": "Ganhe {percentual} de cashback em compras a partir de {minimo}"
     },
     {
+      "id": "show_tiers",
+      "type": "boolean",
+      "label": "Desconto progressivo",
+      "group": "Destaques",
+      "help": "Os descontos por quantidade cadastrados no produto.",
+      "default": true
+    },
+    {
+      "id": "tiers_title",
+      "type": "text",
+      "label": "Título do desconto progressivo",
+      "group": "Destaques",
+      "visible_if": {
+        "show_tiers": true
+      },
+      "default": "Leve mais, pague menos"
+    },
+    {
+      "id": "tiers_style",
+      "type": "select",
+      "label": "Estilo do desconto progressivo",
+      "group": "Destaques",
+      "display": "buttons",
+      "visible_if": {
+        "show_tiers": true
+      },
+      "options": [
+        {
+          "value": "list",
+          "label": "Lista"
+        },
+        {
+          "value": "cards",
+          "label": "Lado a lado"
+        }
+      ],
+      "default": "list"
+    },
+    {
+      "id": "show_kits",
+      "type": "boolean",
+      "label": "Kits",
+      "group": "Destaques",
+      "help": "Os kits do catálogo que levam este produto.",
+      "default": true
+    },
+    {
+      "id": "kits_title",
+      "type": "text",
+      "label": "Título dos kits",
+      "group": "Destaques",
+      "visible_if": {
+        "show_kits": true
+      },
+      "default": "Leve o kit"
+    },
+    {
+      "id": "kits_style",
+      "type": "select",
+      "label": "Estilo dos kits",
+      "group": "Destaques",
+      "display": "buttons",
+      "help": "Simples: com uma borda fina. Em destaque: num bloco com a cor de superfície, a faixa do acento e o botão cheio.",
+      "visible_if": {
+        "show_kits": true
+      },
+      "options": [
+        {
+          "value": "list",
+          "label": "Simples"
+        },
+        {
+          "value": "boxed",
+          "label": "Em destaque"
+        }
+      ],
+      "default": "list"
+    },
+    {
       "id": "size_guide",
       "type": "boolean",
       "label": "Mostrar o guia de tamanhos",
@@ -321,13 +400,6 @@
       "label": "Tabela 2: medidas",
       "group": "Guia de tamanhos",
       "default": "Numeração | Comprimento do pé (cm)\n34 | 22,0 a 22,7\n35 | 22,8 a 23,4\n36 | 23,5 a 24,0\n37 | 24,1 a 24,7\n38 | 24,8 a 25,4\n39 | 25,5 a 26,0\n40 | 26,1 a 26,7\n41 | 26,8 a 27,4\n42 | 27,5 a 28,0\n43 | 28,1 a 28,7\n44 | 28,8 a 29,4"
-    },
-    {
-      "id": "show_kits",
-      "type": "boolean",
-      "label": "Kits",
-      "group": "Conteúdo",
-      "default": true
     },
     {
       "id": "show_video",
