@@ -3,7 +3,7 @@ import { CloseIcon, MenuIcon, SearchIcon } from '@yampi/store-components/icons'
 import { https } from '@yampi/store-components/lib/home'
 import { SearchBox } from '@yampi/store-components/search'
 import { whatsappUrl } from '@yampi/store-components/topbar'
-import { Arrow, route, type Props } from '../../src/shared'
+import { Arrow, lines, route, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 
 const CART_LABELS = { open_one: 'Abrir sacola, {count} item', open_other: 'Abrir sacola, {count} itens' }
@@ -122,7 +122,9 @@ export default function Header({ settings, store, model }: Props) {
             storeId={store.id}
             complete={settings.search_complete !== false}
             popular={settings.search_popular !== false}
-            labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
+            terms={lines(settings.search_terms)}
+            panel="busca"
+            labels={{ ...(settings.search_placeholder && { placeholder: settings.search_placeholder }), ...(settings.search_title && { top: settings.search_title }) }}
           />
         </div>
 

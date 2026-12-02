@@ -35,7 +35,9 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories !== false ? (parent?.children?.data ?? []) : []
   const filters = global.listing_filters ?? 'drawer'
-  const shownFacets = filters === 'hidden' ? [] : facets
+  const shownFacets =
+    filters === 'hidden' ? [] : facets.filter(({ param }) => (global.filter_brands !== false || !param.startsWith('brand')) && (global.filter_categories !== false || !param.startsWith('categor')))
+  const open = global.filters_open && global.filters_open !== 'all' ? Number(global.filters_open) : undefined
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sorts = ORDER.filter((sort) => settings[`sort_${sort}`] !== false)
   const current = state.sort_by ? SORTS[state.sort_by] : 'Destaques'
@@ -99,7 +101,16 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
       </div>
 
       <div className="listing-body">
-        <Filters facets={shownFacets} state={state} base={base} extra={extra} total={total} labels={{ results_one: 'Ver {count} produto', results_other: 'Ver {count} produtos' }} />
+        <Filters
+          facets={shownFacets}
+          state={state}
+          base={base}
+          extra={extra}
+          total={total}
+          open={open}
+          exclusive={global.filters_exclusive === true}
+          labels={{ results_one: 'Ver {count} produto', results_other: 'Ver {count} produtos' }}
+        />
 
         <div className="listing-results">
           {products.length > 0 ? <Cards products={products} settings={global} sizes={LIST_SIZES} eager={4} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}

@@ -1,6 +1,6 @@
 {
   "name": "Arena",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "model": 2,
   "hosts": {
     "frame": [
@@ -23,7 +23,12 @@
       "Rápido no celular: um CSS só e JavaScript só onde precisa"
     ],
     "changes": [
-      "Primeira versão do tema."
+      "Busca com termos sugeridos pela loja antes dos mais buscados, e o título dessa lista editável.",
+      "Ao abrir a busca no celular, o campo já recebe o foco, pronto para digitar.",
+      "Filtros com quantos grupos começam abertos, um aberto por vez e os de marca e de categorias ligáveis.",
+      "Cashback no produto em percentual, em reais ou automático, com texto editável e aviso do valor mínimo.",
+      "Desconto pelo valor da compra na página do produto, com título e nota editáveis.",
+      "Desconto progressivo, kits e compre junto com título e estilo próprios."
     ],
     "demo": "https://tema-arena.yampi-store.com",
     "images": [

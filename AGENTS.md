@@ -53,6 +53,34 @@ trabalhar no tema.
     globais**, porque o preset só troca as globais. Cada estilo vira um `data-*` no HTML, e o CSS dele vale em
     qualquer preset.
 
+## Estilo do tema
+
+- **Segmento:** esporte, fitness, corrida e outdoor, para quem compra equipamento pensando em desempenho.
+- **Tom:** enérgico e motivacional, de treino e de pódio: fundo preto, acento lima e tudo inclinado para a
+  frente. Os textos são curtos, no imperativo e cheios de verbo de ação ("Supere seus limites", "Feito pra quem
+  não para", "Pronto para o próximo treino"); falam de modalidade, treino, desempenho e sacola.
+- **Tipografia:** Barlow Condensed nos títulos, no peso 800, em itálico e maiúsculas, com a linha apertada (96%),
+  que dá a velocidade do tema; Barlow no texto, a mesma família na largura normal. A Saira é a alternativa dos
+  títulos, no Laranja. Rótulos e menu também saem na fonte dos títulos.
+- **Cores:** `--c-bg` quase preto, `--c-surface` grafite, `--c-text` branco quente e `--c-accent` lima, que é o
+  fundo do botão, com `--c-on-accent` escuro. `--c-sale` laranja e `--c-media`, um cinza claro atrás das fotos
+  de produto, para que o recorte apareça mesmo no fundo escuro.
+- **Formas e ritmo:** canto reto (`--r` 0) e diagonais: o botão inclinado em -12° (`--skew`) e cortes enviesados
+  nas seções e no banner (`--cut`). Botão de 52px, página de até 1440px e seções de 56 a 112px vezes
+  `density`; letreiro e faixa de aviso correndo dão o ritmo.
+- **Variações:** cabeçalho em linha, empilhado ou mínimo; sacola lateral, em janela ou compacta; rodapé com frase
+  de impacto, centralizado ou com a marca grande; card clássico, em bloco ou sobre a foto; galeria ao lado,
+  embaixo ou em grade; filtros num painel, na lateral ou no topo; banner principal com texto e foto em diagonal,
+  texto sobre a foto ou só a imagem; categorias em blocos ou círculos; esportes em ícones ou fotos.
+- **Presets:** Lima (o padrão), Laranja (preto e laranja, Saira em itálico, amarelo na promoção, rodapé laranja,
+  cabeçalho empilhado e transparente, card sobre a foto) e Gelo (o claro: cinza-gelo, branco e azul, títulos
+  retos, sem diagonais, botão arredondado, cantos de 12px, card em bloco).
+- **Fotos:** movimento de verdade em luz dura: corrida, treino, trilha, quadra, com borrão de velocidade e ângulo
+  baixo; o atleta de costas ou recortado, sem rosto identificável. Tênis e roupa sem logo de marca nem camisa de
+  clube; produto recortado sobre o cinza de `--c-media`.
+- **Evite:** serifa, pastel, pílula e canto arredondado no Lima, foto parada e posada nos banners, texto longo ou
+  passivo e um segundo acento competindo com o lima.
+
 ## Antes de dar por pronto
 
 - `npm run build`: valida o contrato e compila.
@@ -82,5 +110,5 @@ trabalhar no tema.
 
 ## Pull requests
 
-- Toda mudança entra por branch e pull request, com a label `headless-store`. O merge fica com quem revisa.
+- Toda mudança entra por branch e pull request. O merge fica com quem revisa.
 - A descrição é curta, em português: o que muda, por quê, o que quem usa precisa trocar e como foi conferido.

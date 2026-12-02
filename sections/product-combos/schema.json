@@ -7,6 +7,31 @@
   "limit": 1,
   "settings": [
     {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "default": "Compre junto e economize"
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "group": "Estilo",
+      "display": "buttons",
+      "help": "Em destaque: num bloco com a cor de superfície. Simples: sobre o fundo da seção, entre linhas finas.",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Em destaque"
+        },
+        {
+          "value": "plain",
+          "label": "Simples"
+        }
+      ],
+      "default": "boxed"
+    },
+    {
       "id": "scheme",
       "type": "select",
       "label": "Cores",
