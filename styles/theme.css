@@ -3937,6 +3937,10 @@ button.gallery-main:enabled {
   font-size: 14px;
 }
 
+.cashback-from {
+  color: var(--fg2);
+}
+
 .stock-low {
   margin-top: 16px;
   color: var(--c-sale);

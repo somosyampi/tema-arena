@@ -159,6 +159,88 @@
       ]
     },
     {
+      "id": "show_cashback",
+      "type": "boolean",
+      "label": "Cashback",
+      "group": "Destaques",
+      "help": "As faixas de cashback vêm das configurações da loja. O valor sai do preço da variação escolhida.",
+      "default": true
+    },
+    {
+      "id": "cashback_format",
+      "type": "select",
+      "label": "Formato do cashback",
+      "group": "Destaques",
+      "display": "buttons",
+      "help": "Automático mostra o valor em reais quando ele chega ao limite abaixo, e o percentual quando não chega.",
+      "visible_if": {
+        "show_cashback": true
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automático"
+        },
+        {
+          "value": "percent",
+          "label": "Percentual"
+        },
+        {
+          "value": "value",
+          "label": "Reais"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "cashback_threshold",
+      "type": "number",
+      "label": "Limite do automático (R$)",
+      "group": "Destaques",
+      "visible_if": {
+        "show_cashback": true,
+        "cashback_format": "auto"
+      },
+      "min": 0,
+      "max": 500,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "id": "cashback_text",
+      "type": "text",
+      "label": "Texto do cashback",
+      "group": "Destaques",
+      "help": "{cashback} vira o cashback no formato escolhido; {percentual}, o percentual; {valor}, o valor em reais.",
+      "visible_if": {
+        "show_cashback": true
+      },
+      "default": "Ganhe {cashback} de cashback"
+    },
+    {
+      "id": "cashback_from",
+      "type": "boolean",
+      "label": "Avisar a partir de que valor vale o cashback",
+      "group": "Destaques",
+      "help": "Nos produtos que custam menos que o mínimo da primeira faixa.",
+      "visible_if": {
+        "show_cashback": true
+      },
+      "default": false
+    },
+    {
+      "id": "cashback_from_text",
+      "type": "text",
+      "label": "Texto do aviso",
+      "group": "Destaques",
+      "help": "{percentual} vira o percentual; {minimo}, o valor mínimo da compra.",
+      "visible_if": {
+        "show_cashback": true,
+        "cashback_from": true
+      },
+      "default": "Ganhe {percentual} de cashback em compras a partir de {minimo}"
+    },
+    {
       "id": "size_guide",
       "type": "boolean",
       "label": "Mostrar o guia de tamanhos",
