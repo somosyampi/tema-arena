@@ -44,7 +44,7 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const trail = found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []
 
   return (
-    <div
+    <div data-yampi-listing=""
       className="listing"
       data-filters={filters}
       data-align={settings.title_align ?? 'left'}
