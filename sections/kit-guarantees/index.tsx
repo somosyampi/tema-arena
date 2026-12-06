@@ -1,0 +1,8 @@
+import { LandingGuarantees } from '@yampi/store-components/landing-guarantees'
+import { Icon, type Props } from '../../src/shared'
+
+const ICON_NAMES: Record<string, string> = { truck: 'shipment', return: 'refresh', card: 'credit-card', chat: 'support', star: 'star-rating', shield: 'protecao', check: 'confirmado' }
+
+export default function KitGuarantees({ settings, model }: Props) {
+  return model.page === 'landing' && <LandingGuarantees settings={settings} icon={(name) => <Icon name={ICON_NAMES[name] ?? name} />} />
+}

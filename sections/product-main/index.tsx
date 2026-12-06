@@ -13,8 +13,8 @@ import Image from '../../src/shims/image'
 import { SizeGuide } from '../../src/size-guide'
 import { VideoFrame } from '../../src/video'
 
-const PHOTO_SIZES = '(min-width: 900px) 46vw, 92vw'
-const THUMB = { width: 72, height: 72 }
+export const PHOTO_SIZES = '(min-width: 900px) 46vw, 92vw'
+export const THUMB = { width: 72, height: 72 }
 
 const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
