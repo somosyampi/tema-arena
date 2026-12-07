@@ -1,6 +1,6 @@
 {
   "name": "Arena",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -23,9 +23,7 @@
       "Rápido no celular: um CSS só e JavaScript só onde precisa"
     ],
     "changes": [
-      "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
-      "Descrição, detalhes técnicos e entrega num painel escuro com abas abaixo do produto, e especificações em cartões lado a lado; o layout antigo segue como opção",
-      "Especificações do produto em lista de nome e valor quando o texto do lojista traz esses pares"
+      "Botões de variação com nomes longos, como cores, crescem com o nome e não encostam mais um no outro"
     ],
     "demo": "https://tema-arena.yampi-store.com",
     "images": [
