@@ -6,6 +6,7 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { Specs } from '@yampi/store-components/specs'
 import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import type { ReactNode } from 'react'
 import { Icon, type Props, type Settings } from '../../src/shared'
@@ -49,9 +50,10 @@ export default function ProductMain({ settings, store, model }: Props) {
   const { product, siteUrl } = model
   const gallery = model.settings.product_gallery ?? 'side'
   const highlights = (settings.highlights as Settings[]).filter((item) => item.text)
+  const aside = settings.info_layout === 'aside'
   const panels = [
     product.description && { id: 'descricao', title: 'Descrição', body: <Prose html={product.description} /> },
-    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes técnicos', body: <Prose html={product.specifications} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes técnicos', body: <Specs html={product.specifications} /> },
     settings.show_shipping && {
       id: 'entrega',
       title: 'Entrega e trocas',
@@ -133,8 +135,14 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola', ...(settings.kits_title && { eyebrow: settings.kits_title }) }} />)}
         {settings.show_video && product.video && <VideoFrame url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        <Panels panels={panels} tabs={model.settings.product_info === 'tabs'} open={settings.description_open !== false} />
+        {aside && <Panels panels={panels} tabs={model.settings.product_info === 'tabs'} open={settings.description_open !== false} />}
       </ProductView>
+
+      {!aside && panels.length > 0 && (
+        <section className="pdp-info" aria-label="Sobre o produto">
+          <Panels panels={panels} tabs open />
+        </section>
+      )}
 
       {/* ponytail: a grade mostra as fotos do produto; a do SKU escolhido troca só a foto grande, que é da ProductView. */}
       {gallery === 'grid' && product.images.length > 1 && (
