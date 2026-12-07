@@ -3985,8 +3985,8 @@ button.gallery-main:enabled {
 }
 
 .options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 26px 0 0;
   padding: 0;
@@ -4004,6 +4004,7 @@ button.gallery-main:enabled {
 
 .options button {
   position: relative;
+  min-width: 62px;
   min-height: 52px;
   padding: 0 10px;
   border: 1px solid var(--bd);
