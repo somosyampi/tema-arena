@@ -91,6 +91,20 @@ desenha.
 - Depois da troca, o `src/client.tsx` monta as ilhas da área nova (evento `yampi:listing`) e solta as que saíram
   da página.
 
+## Largura e página de produto
+
+- A configuração global "Largura da página" (`page_layout`) escolhe entre a página contida e a tela cheia. Na
+  tela cheia, o `<main>` leva `data-width="full"`, a `--max` vira `100vw` e o bloco do fim do `styles/theme.css`
+  dá à vitrine de 4 a 6 colunas e aumenta a galeria do produto; o texto longo (`.prose`) fica em 72ch. O hero e
+  as faixas já vão até a borda.
+- A descrição e os detalhes do produto têm dois layouts, no campo "Descrição e detalhes" (`info_layout`) da
+  seção do produto: painel com abas, o padrão, abaixo do produto num painel escuro (`.pdp-info`), com as abas só
+  de rádio e CSS, e ao lado das fotos, que segue "Descrição, detalhes e entrega" das configurações gerais.
+- Os detalhes passam pelo `Specs` do store-components: as linhas "nome: valor" e as tabelas de duas colunas
+  viram cartões lado a lado, com o nome em cima e o valor embaixo, fáceis de comparar (`dl.specs`), e o resto
+  fica como texto. O tema não inventa campos de produto: medidas e cuidados só aparecem quando o lojista os
+  escreve nas especificações.
+
 ## Estilo do tema
 
 - **Segmento:** esporte, fitness, corrida e outdoor, para quem compra equipamento pensando em desempenho.

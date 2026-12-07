@@ -431,6 +431,25 @@
       "default": "Numeração | Comprimento do pé (cm)\n34 | 22,0 a 22,7\n35 | 22,8 a 23,4\n36 | 23,5 a 24,0\n37 | 24,1 a 24,7\n38 | 24,8 a 25,4\n39 | 25,5 a 26,0\n40 | 26,1 a 26,7\n41 | 26,8 a 27,4\n42 | 27,5 a 28,0\n43 | 28,1 a 28,7\n44 | 28,8 a 29,4"
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "panel",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Painel com abas"
+        },
+        {
+          "value": "aside",
+          "label": "Ao lado das fotos"
+        }
+      ],
+      "help": "Painel com abas: abaixo do produto, num painel escuro, com as especificações em cartões lado a lado. Ao lado das fotos: como em \"Descrição, detalhes e entrega\", nas configurações gerais."
+    },
+    {
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",
