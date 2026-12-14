@@ -1,5 +1,5 @@
-import type { Banner } from '@yampi/store-components/lib/home'
-import type { CardProduct } from '@yampi/store-components/lib/types'
+import type { Banner } from '@useyampi/store-components/lib/home'
+import type { CardProduct } from '@useyampi/store-components/lib/types'
 import { Cards } from '../../src/card'
 import { Art, Cta, Frame, Head, Hint, exampleBanner, type Props } from '../../src/shared'
 

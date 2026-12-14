@@ -1,4 +1,4 @@
-import type { ImageValue } from '@yampi/storefront-core/model'
+import type { ImageValue } from '@useyampi/storefront-core/model'
 import { RailControls } from '../../src/rail'
 import { Frame, Head, route, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'

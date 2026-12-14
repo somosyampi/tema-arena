@@ -1,4 +1,4 @@
-import type { ImageValue } from '@yampi/storefront-core/model'
+import type { ImageValue } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import { Arrow, Frame, Head, Icon, route, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'

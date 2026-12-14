@@ -1,4 +1,4 @@
-import type { Banner } from '@yampi/store-components/lib/home'
+import type { Banner } from '@useyampi/store-components/lib/home'
 import { Art, Cta, Frame, Title, type Props, type Settings } from '../../src/shared'
 import { VideoFrame } from '../../src/video'
 

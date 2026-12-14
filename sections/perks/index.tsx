@@ -1,4 +1,4 @@
-import { RichText } from '@yampi/store-components/rich-text'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { Frame, Icon, type Props, type Settings } from '../../src/shared'
 
 export default function Perks({ settings }: Props) {

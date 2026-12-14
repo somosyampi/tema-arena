@@ -1,5 +1,5 @@
-import { https } from '@yampi/store-components/lib/home'
-import type { CategoryValue, Store } from '@yampi/storefront-core/model'
+import { https } from '@useyampi/store-components/lib/home'
+import type { CategoryValue, Store } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import { RailControls } from '../../src/rail'
 import { Arrow, Frame, Head, type Props } from '../../src/shared'
