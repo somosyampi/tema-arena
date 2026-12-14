@@ -4,12 +4,18 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string | URL; pre
 
 // ponytail: o pacote escreve as rotas no formato próprio (/produto/…, /categoria/…); aqui viram as da loja (`/slug/p`,
 // `/slug/l`), até ele usar as rotas do núcleo.
-export const storePath = (href: string) =>
-  href
-    .replace(/^\/produto\/([^/?#]+)/, '/$1/p')
-    .replace(/^\/colecao\/([^/?#]+)/, '/$1/l')
-    .replace(/^\/promocao\//, '/promocoes/')
-    .replace(/^\/categoria\//, '/')
+const ROUTES: [RegExp, string][] = [
+  [/^\/produto\/([^/?#]+)/, '/$1/p'],
+  [/^\/colecao\/([^/?#]+)/, '/$1/l'],
+  [/^\/promocao\//, '/promocoes/'],
+  [/^\/categoria\//, '/'],
+]
+
+// Só a primeira regra que casa: em sequência, um produto chamado "categoria" viraria /categoria/p e depois /p.
+export const storePath = (href: string) => {
+  const rule = ROUTES.find(([from]) => from.test(href))
+  return rule ? href.replace(...rule) : href
+}
 
 export default function Link({ href, prefetch, replace, scroll, ...rest }: Props) {
   return <a href={storePath(String(href))} {...rest} />
