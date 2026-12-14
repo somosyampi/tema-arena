@@ -1,8 +1,8 @@
-import { CartButton } from '@yampi/store-components/cart'
-import { CloseIcon, MenuIcon, SearchIcon } from '@yampi/store-components/icons'
-import { https } from '@yampi/store-components/lib/home'
-import { SearchBox } from '@yampi/store-components/search'
-import { whatsappUrl } from '@yampi/store-components/topbar'
+import { CartButton } from '@useyampi/store-components/cart'
+import { CloseIcon, MenuIcon, SearchIcon } from '@useyampi/store-components/icons'
+import { https } from '@useyampi/store-components/lib/home'
+import { SearchBox } from '@useyampi/store-components/search'
+import { whatsappUrl } from '@useyampi/store-components/topbar'
 import { Arrow, lines, route, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 

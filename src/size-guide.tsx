@@ -1,5 +1,5 @@
-import type { Variation } from '@yampi/store-components/lib/types'
-import { RichText } from '@yampi/store-components/rich-text'
+import type { Variation } from '@useyampi/store-components/lib/types'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { lines, type Settings } from './shared'
 
 const ID = 'guia-de-tamanhos'

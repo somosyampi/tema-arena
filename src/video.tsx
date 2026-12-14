@@ -1,5 +1,5 @@
-import type { Banner } from '@yampi/store-components/lib/home'
-import { youtubeId } from '@yampi/store-components/lib/format'
+import type { Banner } from '@useyampi/store-components/lib/home'
+import { youtubeId } from '@useyampi/store-components/lib/format'
 import Image from './shims/image'
 
 type Props = { url: string | null | undefined; title?: string | null; cover?: Banner | null; sizes: string }

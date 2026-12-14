@@ -1,4 +1,4 @@
-import { RichText } from '@yampi/store-components/rich-text'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { Cta, Frame, Title, type Props } from '../../src/shared'
 
 export default function Callout({ settings, store }: Props) {
